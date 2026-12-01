@@ -50,6 +50,7 @@
     "@tailwindcss/typography": "catalog:",
     "@types/lodash.kebabcase": "^4.1.9",
     "@types/subset-font": "2.3.0",
+    "rolldown": "1.2.19",
     "subset-font": "2.9.0",
     "vite": "catalog:",
     "vite-plus": "catalog:"
