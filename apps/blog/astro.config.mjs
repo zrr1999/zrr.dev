@@ -1,7 +1,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
-import AstroPWA from "@vite-pwa/astro";
+import { AstroPWAIntegration } from "@vite-pwa/astro";
 import pagefind from "astro-pagefind";
 import mdx from "@astrojs/mdx";
 import { unified } from "@astrojs/markdown-remark";
@@ -70,7 +70,7 @@ export default defineConfig({
     }),
     sitemap(),
     pagefind(),
-    AstroPWA(),
+    AstroPWAIntegration(),
   ],
   markdown: {
     processor: markdownProcessor,
