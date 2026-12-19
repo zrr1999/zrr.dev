@@ -29,9 +29,26 @@ hooks = [
 ]
 
 [[repos]]
-repo = "https://github.com/rhysd/actionlint"
-rev = "v1.7.12"
-hooks = [{ id = "actionlint" }]
+repo = "local"
+hooks = [
+  {
+    id = "jactionlint",
+    name = "GitHub Actions correctness and security",
+    entry = "jactionlint --no-online --shellcheck=shellcheck",
+    language = "python",
+    additional_dependencies = ["jactionlint==2.4.0", "shellcheck-py==0.11.0.1"],
+    pass_filenames = false,
+    files = '^(\.github/|(.*/)?action\.ya?ml$|prek\.toml$)',
+    stages = ["pre-commit"],
+  },
+]
+
+[[repos]]
+repo = "https://github.com/zizmorcore/zizmor-pre-commit"
+rev = "v1.31.1"
+hooks = [
+  { id = "zizmor", args = ["--offline", "--strict-collection", "--min-severity", "medium"], files = '^\.github/(?:workflows/.*\.ya?ml|actions/.*/action\.ya?ml)$', stages = ["pre-commit"] },
+]
 
 [[repos]]
 repo = "https://github.com/crate-ci/typos"
