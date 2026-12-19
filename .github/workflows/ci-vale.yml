@@ -21,23 +21,30 @@ on:
       - "hosting/**/*.md"
   workflow_dispatch:
 
-permissions:
-  contents: read
-  checks: write
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
 
 jobs:
   vale:
     name: vale
+    permissions:
+      contents: read
+      checks: write
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           submodules: recursive
 
       - name: Run Vale
-        uses: vale-cli/vale-action@v3.0.1
+        uses: vale-cli/vale-action@c8d0903ea2284a85b26b152d5527817dab41f796 # v3.0.1
         with:
           files: '["apps/blog/data/blog", "hosting"]'
           reporter: github-check
