@@ -148,23 +148,6 @@ draft: false
     expect(parsed.id).toBe("_language/egglog");
     expect(parsed.data.draft).toBe(false);
   });
-
-  test("reads a Typst metadata block", () => {
-    const parsed = parsePostSource(
-      "_engineering/simple-cache.typ",
-      `#metadata((
-  title: "一种缓存",
-  pubDatetime: "2025-06-04",
-  draft: true,
-))<frontmatter>
-`
-    );
-
-    expect(parsed.data).toMatchObject({
-      title: "一种缓存",
-      draft: true,
-    });
-  });
 });
 
 describe("loadRecentPosts", () => {

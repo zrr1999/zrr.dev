@@ -6,7 +6,6 @@ import pagefind from "astro-pagefind";
 import mdx from "@astrojs/mdx";
 import { unified } from "@astrojs/markdown-remark";
 import mermaid from "astro-mermaid";
-import { typst } from "astro-typst";
 import remarkMath from "remark-math";
 import remarkCodeTitles from "remark-code-titles";
 import remarkToc from "remark-toc";
@@ -48,26 +47,6 @@ export default defineConfig({
   integrations: [
     mermaid({ autoTheme: true }),
     mdx({ processor: markdownProcessor }),
-    typst({
-      options: {
-        remPx: 14,
-        cheerio: {
-          postprocess($, source) {
-            if ($("svg").length === 0) {
-              throw new Error(
-                `Typst produced no SVG for ${source.mainFilePath ?? "inline Typst content"}. Check the compiler diagnostics above.`
-              );
-            }
-            return $;
-          },
-        },
-      },
-      target: id => {
-        if (id.includes("/data/")) return "html";
-        if (id.endsWith(".html.typ") || id.includes("/html/")) return "html";
-        return "svg";
-      },
-    }),
     sitemap(),
     pagefind(),
     AstroPWAIntegration(),
@@ -84,9 +63,6 @@ export default defineConfig({
     plugins: [tailwindcss()],
     optimizeDeps: {
       exclude: ["@resvg/resvg-js"],
-    },
-    ssr: {
-      external: ["@myriaddreamin/typst-ts-node-compiler"],
     },
   },
   // scopedStyleStrategy: "where",

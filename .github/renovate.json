@@ -11,12 +11,6 @@
       "description": "Stay on TypeScript 6.x until astro check supports TypeScript 7 (withastro/roadmap#1321)",
       "matchPackageNames": ["typescript"],
       "allowedVersions": "<7"
-    },
-    {
-      "description": "Ignore private/local Typst package not published to Typst Universe",
-      "matchManagers": ["typst"],
-      "matchPackageNames": ["preview/bone-resume"],
-      "enabled": false
     }
   ]
 }

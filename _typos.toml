@@ -18,7 +18,6 @@ openprose = "openprose"
 pycapsule = "pycapsule"
 qcow2 = "qcow2"
 sixbones = "sixbones"
-typst = "typst"
 welford = "welford"
 
 [files]
