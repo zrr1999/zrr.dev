@@ -36,14 +36,6 @@ function field(block: string, key: string): string | undefined {
 }
 
 function frontmatterBlock(relativePath: string, source: string): string {
-  if (relativePath.endsWith(".typ")) {
-    const match = source.match(/#metadata\(\(([\s\S]*?)\)\)/);
-    if (!match?.[1]) {
-      throw new Error(`${relativePath}: missing Typst metadata`);
-    }
-    return match[1];
-  }
-
   const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!match?.[1]) {
     throw new Error(`${relativePath}: missing Markdown frontmatter`);
@@ -72,7 +64,7 @@ export function parsePostSource(
   }
 
   const modified = field(block, "modDatetime");
-  const id = relativePath.replace(/\.(md|typ)$/, "");
+  const id = relativePath.replace(/\.md$/, "");
   return {
     id,
     filePath: `data/blog/${relativePath}`,
@@ -96,7 +88,7 @@ async function walk(dir: string): Promise<string[]> {
       if (entry.isDirectory()) return walk(fullPath);
       if (!entry.isFile()) return [];
       if (entry.name.startsWith("_")) return [];
-      if (!entry.name.endsWith(".md") && !entry.name.endsWith(".typ")) {
+      if (!entry.name.endsWith(".md")) {
         return [];
       }
       return [fullPath];
