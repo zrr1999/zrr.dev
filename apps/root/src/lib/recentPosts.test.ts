@@ -39,10 +39,13 @@ describe("postPath", () => {
         "_math/rational-decomposition",
         "data/blog/_math/rational-decomposition.md"
       )
-    ).toBe("/posts/rational-decomposition");
+    ).toBe("/posts/rational-decomposition/");
   });
 
-  test("keeps a non-topic directory and can omit the /posts base", () => {
+  test("keeps nested URLs canonical without adding a slash to the route parameter", () => {
+    expect(postPath("guides/intro", "data/blog/guides/intro.md")).toBe(
+      "/posts/guides/intro/"
+    );
     expect(postPath("guides/intro", "data/blog/guides/intro.md", false)).toBe(
       "/guides/intro"
     );
@@ -83,7 +86,7 @@ describe("selectRecentPosts", () => {
     expect(recent.map(item => item.title)).toEqual(["更新过的", "旧文"]);
     expect(recent[0]).toEqual({
       title: "更新过的",
-      href: "https://blog.zrr.dev/posts/updated",
+      href: "https://blog.zrr.dev/posts/updated/",
       date: "2026-09-07",
     });
   });
@@ -180,7 +183,7 @@ draft: true
     expect(posts).toEqual([
       {
         title: "已发布",
-        href: "https://blog.zrr.dev/posts/live",
+        href: "https://blog.zrr.dev/posts/live/",
         date: "2026-01-02",
       },
     ]);
@@ -195,7 +198,7 @@ draft: true
     expect(posts.length).toBeGreaterThan(0);
     for (const item of posts) {
       expect(item.href).toMatch(
-        /^https:\/\/blog\.zrr\.dev\/posts\/[a-z0-9-]+$/
+        /^https:\/\/blog\.zrr\.dev\/posts\/[a-z0-9-]+\/$/
       );
       expect(item.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }

@@ -1,0 +1,4 @@
+# Cloudflare leaves site-supplied rules intact. An empty rule set skips
+# prefetch on these Worker routes without fetching another rules file.
+/*
+  Speculation-Rules: "data:application/speculationrules+json,%7B%7D"

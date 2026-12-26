@@ -7,7 +7,7 @@ modDatetime: 2026-01-25
 tags: ["OpenProse", "多智能体", "设计范式", "DSL", "确定性"]
 ---
 
-在多 Agent 与智能体式系统设计中，常见一条原则：**明确区分确定性层与不确定性层**——控制流、数据流与安全相关部分应尽量确定、可验证，语义理解与创造性生成则可交给大模型。[OpenProse](https://github.com/openprose/prose) 把**大模型当作 DSL 的执行器**，用「理解」替代「解析」来驱动执行。本文以它为例，分析这种设计为何导致「形式像程序、执行却不确定」，以及能提炼出哪些设计启示。更系统的范式讨论见《[多 Agent 系统设计范式：从理论到实践的完整指南](/posts/multi-agent-design-paradigms)》。
+在多 Agent 与智能体式系统设计中，常见一条原则：**明确区分确定性层与不确定性层**——控制流、数据流与安全相关部分应尽量确定、可验证，语义理解与创造性生成则可交给大模型。[OpenProse](https://github.com/openprose/prose) 把**大模型当作 DSL 的执行器**，用「理解」替代「解析」来驱动执行。本文以它为例，分析这种设计为何导致「形式像程序、执行却不确定」，以及能提炼出哪些设计启示。更系统的范式讨论见《[多 Agent 系统设计范式：从理论到实践的完整指南](/posts/multi-agent-design-paradigms/)》。
 
 ## OpenProse 简介
 
@@ -162,4 +162,4 @@ OpenProse 的核心矛盾在于：**要求大模型「模拟」一个确定性�
 1. [OpenProse - Programming Language for AI Sessions](https://github.com/openprose/prose)
 2. [OpenProse Language Specification](https://github.com/openprose/prose/blob/main/skills/open-prose/compiler.md)
 3. [OpenProse Design Philosophy](https://github.com/openprose/prose#readme)
-4. [多 Agent 系统设计范式：从理论到实践的完整指南](/posts/multi-agent-design-paradigms)
+4. [多 Agent 系统设计范式：从理论到实践的完整指南](/posts/multi-agent-design-paradigms/)

@@ -102,7 +102,7 @@ export function hostingSlidesPublicPlugin() {
           return;
         }
 
-        rel = path.normalize(rel);
+        if (rel.endsWith("/")) rel += "index.html";
         const abs = path.join(sourceDir, rel);
         if (!isPathInsideDir(abs, sourceDir)) {
           next();

@@ -38,7 +38,9 @@ const markdownProcessor = unified({
 });
 
 export default defineConfig({
-  prefetch: true,
+  // ClientRouter otherwise prefetches every hovered link on Workers routes.
+  prefetch: false,
+  trailingSlash: "always",
   site: SITE.website,
   i18n: {
     locales: ["en", "zh-cn"],
