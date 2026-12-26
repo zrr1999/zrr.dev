@@ -7,7 +7,10 @@ import Github from "@/assets/github.svg";
 
 <footer>
   <div class="tail">
-    <a href={Astro.url.pathname === "/" ? "/about" : "/"} class="footer-author">
+    <a
+      href={Astro.url.pathname === "/" ? "/about/" : "/"}
+      class="footer-author"
+    >
       <strong>{SITE_AUTHOR}</strong>@zrr1999
     </a>
     <p>一个人能搭起怎样的计算系统？我来试试</p>

@@ -7,7 +7,6 @@ import {
 } from "./hosting-slides-plugin.mjs";
 
 export default defineConfig({
-  prefetch: true,
   site: "https://slides.zrr.dev",
   i18n: {
     locales: ["en", "zh-cn"],
