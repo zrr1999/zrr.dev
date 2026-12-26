@@ -1,4 +1,22 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>zrr1999/renovate-config"]
+  "extends": ["github>zrr1999/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Stay on Node.js 24 LTS until Cloudflare Workers Builds supports Node 26",
+      "matchDatasources": ["node-version"],
+      "allowedVersions": "<25"
+    },
+    {
+      "description": "Stay on TypeScript 6.x until astro check supports TypeScript 7 (withastro/roadmap#1321)",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
+    },
+    {
+      "description": "Ignore private/local Typst package not published to Typst Universe",
+      "matchManagers": ["typst"],
+      "matchPackageNames": ["preview/bone-resume"],
+      "enabled": false
+    }
+  ]
 }
