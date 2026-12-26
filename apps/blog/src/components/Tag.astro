@@ -18,7 +18,9 @@ const { tag, tagName, size = "sm" } = Astro.props;
         : "gap-1 text-lg underline-offset-8",
     ]}
   >
-    <span aria-hidden="true" class="font-medium opacity-70">#</span>
+    <span aria-hidden="true" class="font-medium opacity-70">
+      #
+    </span>
     <span transition:name={tag}>{tagName}</span>
   </a>
 </li>

@@ -17,7 +17,9 @@ let tags = getUniqueTags(posts);
   <Header />
   <Main pageTitle="标签" pageDesc="使用过的所有标签。">
     <ul>
-      {tags.map(({ tag, tagName }) => <Tag {tag} {tagName} size="lg" />)}
+      {tags.map(({ tag, tagName }) => (
+        <Tag {tag} {tagName} size="lg" />
+      ))}
     </ul>
   </Main>
   <Footer />

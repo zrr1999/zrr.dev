@@ -21,13 +21,13 @@ const mySite = JSON.stringify(
       "https://raw.githubusercontent.com/zrr1999/hosting/main/images/profile/personal/avatar.png",
   },
   null,
-  2,
+  2
 );
 
 const yourSite = JSON.stringify(
   { name: "你的网站", url: "https://example.com" },
   null,
-  2,
+  2
 );
 
 const steps: {
@@ -81,27 +81,30 @@ const heading = "友链";
         <p class="bento-lede bento-muted mt-4 max-w-2xl">
           朋友们的站点。想出现在名单里，先在你那边放上本站，再通过 GitHub 提交。
         </p>
-        <a href="#exchange" class="text-link mt-4 font-medium">互换方式</a>
+        <a href="#exchange" class="text-link mt-4 font-medium">
+          互换方式
+        </a>
       </BentoCell>
 
-      {
-        friends.map((friend, index) => (
-          <BentoCell
-            href={friend.url}
-            tone="plain"
-            span="col-span-1 md:col-span-2 lg:col-span-4"
-            delay={1 + index}
+      {friends.map((friend, index) => (
+        <BentoCell
+          href={friend.url}
+          tone="plain"
+          span="col-span-1 md:col-span-2 lg:col-span-4"
+          delay={1 + index}
+        >
+          <h2 class="bento-heading">{friend.name}</h2>
+          <p class="mono bento-muted mt-2 text-xs break-all">
+            {new URL(friend.url).host}
+          </p>
+          <p
+            class="bento-muted mt-auto pt-6 text-right text-lg"
+            aria-hidden="true"
           >
-            <h2 class="bento-heading">{friend.name}</h2>
-            <p class="mono bento-muted mt-2 text-xs break-all">
-              {new URL(friend.url).host}
-            </p>
-            <p class="bento-muted mt-auto pt-6 text-right text-lg" aria-hidden="true">
-              ↗
-            </p>
-          </BentoCell>
-        ))
-      }
+            ↗
+          </p>
+        </BentoCell>
+      ))}
 
       <BentoCell
         id="exchange"
@@ -114,33 +117,33 @@ const heading = "友链";
           先友后链：你的站点放上本站之后，再把你的站点提交过来。
         </p>
         <ul class="mt-3 max-w-2xl list-disc space-y-1 pl-5 text-sm leading-relaxed text-(--muted)">
-          {criteria.map(item => <li>{item}</li>)}
+          {criteria.map(item => (
+            <li>{item}</li>
+          ))}
         </ul>
         <div class="mt-4">
-          {
-            steps.map(step => (
-              <div class="border-t border-(--card-border) py-5 first:border-t-0 first:pt-0 last:pb-0">
-                <h3 class="text-[15px] font-medium">{step.title}</h3>
-                <p class="mt-1 max-w-2xl text-sm leading-relaxed text-(--muted)">
-                  {step.detail}
-                </p>
-                {step.code && (
-                  <div class="relative mt-3 max-w-2xl">
-                    <div class="absolute top-2.5 right-3">
-                      <CopySnippet client:load text={step.code} />
-                    </div>
-                    <pre class="code-sample mono pr-14">
-{step.code}</pre>
+          {steps.map(step => (
+            <div class="border-t border-(--card-border) py-5 first:border-t-0 first:pt-0 last:pb-0">
+              <h3 class="text-[15px] font-medium">{step.title}</h3>
+              <p class="mt-1 max-w-2xl text-sm leading-relaxed text-(--muted)">
+                {step.detail}
+              </p>
+              {step.code && (
+                <div class="relative mt-3 max-w-2xl">
+                  <div class="absolute top-2.5 right-3">
+                    <CopySnippet client:load text={step.code} />
                   </div>
-                )}
-                {step.link && (
-                  <a href={step.link.href} class="text-link mt-2 text-sm">
-                    {step.link.text} ↗
-                  </a>
-                )}
-              </div>
-            ))
-          }
+                  <pre class="code-sample mono pr-14">
+{step.code}</pre>
+                </div>
+              )}
+              {step.link && (
+                <a href={step.link.href} class="text-link mt-2 text-sm">
+                  {step.link.text} ↗
+                </a>
+              )}
+            </div>
+          ))}
         </div>
       </BentoCell>
     </BentoGrid>

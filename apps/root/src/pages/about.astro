@@ -51,7 +51,9 @@ const lede = stripTrailingPeriod(vision);
         <h1 class="bento-title">{heading}</h1>
         <p class="bento-headline mt-4">{lede}</p>
         <p class="bento-lede bento-muted mt-5 max-w-2xl">
-          嗨，我是{SITE_AUTHOR}，现在在{currentRole.org}{currentRole.group}，也持续构建自己的编程语言、深度学习框架和智能体系统。{background}
+          嗨，我是{SITE_AUTHOR}，现在在{currentRole.org}
+          {currentRole.group}
+          ，也持续构建自己的编程语言、深度学习框架和智能体系统。{background}
         </p>
         <p class="mono mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-(--subtle)">
           <span>{currentRole.community}</span>
@@ -66,43 +68,41 @@ const lede = stripTrailingPeriod(vision);
         delay={1}
       >
         <div class="flex flex-1 flex-col">
-          {
-            contacts.map(contact => (
-              <a
-                href={contact.href}
-                class="flex items-baseline justify-between gap-4 border-t border-(--card-border) py-3 first:border-t-0 first:pt-0 last:pb-0"
-              >
-                <span class="text-[15px] font-medium">{contact.name}</span>
-                <span class="mono text-xs text-(--subtle)">{contact.note}</span>
-              </a>
-            ))
-          }
+          {contacts.map(contact => (
+            <a
+              href={contact.href}
+              class="flex items-baseline justify-between gap-4 border-t border-(--card-border) py-3 first:border-t-0 first:pt-0 last:pb-0"
+            >
+              <span class="text-[15px] font-medium">{contact.name}</span>
+              <span class="mono text-xs text-(--subtle)">{contact.note}</span>
+            </a>
+          ))}
         </div>
       </BentoCell>
 
-      {
-        researchDirections.map((direction, index) => {
-          const last = index === researchDirections.length - 1;
-          return (
-            <BentoCell
-              id={index === 0 ? "research" : undefined}
-              tone={last ? "accent" : "plain"}
-              span={
-                last
-                  ? "col-span-1 md:col-span-6 lg:col-span-12"
-                  : index === 0
-                    ? "col-span-1 md:col-span-6 lg:col-span-7"
-                    : "col-span-1 md:col-span-6 lg:col-span-5"
-              }
-              delay={2 + index}
-            >
-              <h2 class="bento-heading">{direction.title}</h2>
-              <p class="mt-3 text-base leading-relaxed">{direction.question}</p>
-              <p class="bento-muted mt-3 text-sm leading-relaxed">{direction.detail}</p>
-            </BentoCell>
-          );
-        })
-      }
+      {researchDirections.map((direction, index) => {
+        const last = index === researchDirections.length - 1;
+        return (
+          <BentoCell
+            id={index === 0 ? "research" : undefined}
+            tone={last ? "accent" : "plain"}
+            span={
+              last
+                ? "col-span-1 md:col-span-6 lg:col-span-12"
+                : index === 0
+                  ? "col-span-1 md:col-span-6 lg:col-span-7"
+                  : "col-span-1 md:col-span-6 lg:col-span-5"
+            }
+            delay={2 + index}
+          >
+            <h2 class="bento-heading">{direction.title}</h2>
+            <p class="mt-3 text-base leading-relaxed">{direction.question}</p>
+            <p class="bento-muted mt-3 text-sm leading-relaxed">
+              {direction.detail}
+            </p>
+          </BentoCell>
+        );
+      })}
 
       <BentoCell
         tone="tint"
@@ -110,15 +110,15 @@ const lede = stripTrailingPeriod(vision);
         span="col-span-1 md:col-span-6 lg:col-span-7"
         delay={5}
       >
-        {
-          experiences.map(item => (
-            <div class="border-t border-(--card-border) py-4 first:border-t-0 first:pt-0 last:pb-0">
-              <p class="mono text-xs text-(--subtle)">{item.period}</p>
-              <p class="mt-1 text-[15px] font-medium">{item.title}</p>
-              <p class="bento-muted mt-1 text-sm leading-relaxed">{item.detail}</p>
-            </div>
-          ))
-        }
+        {experiences.map(item => (
+          <div class="border-t border-(--card-border) py-4 first:border-t-0 first:pt-0 last:pb-0">
+            <p class="mono text-xs text-(--subtle)">{item.period}</p>
+            <p class="mt-1 text-[15px] font-medium">{item.title}</p>
+            <p class="bento-muted mt-1 text-sm leading-relaxed">
+              {item.detail}
+            </p>
+          </div>
+        ))}
       </BentoCell>
 
       <BentoCell
@@ -128,24 +128,28 @@ const lede = stripTrailingPeriod(vision);
         delay={6}
       >
         <p class="bento-muted text-sm leading-relaxed">
-          习惯把工作和研究中遇到的问题修回上游。个人项目见<a
+          习惯把工作和研究中遇到的问题修回上游。个人项目见
+          <a
             href="/#projects"
             class="text-(--fg) underline decoration-(--card-border) underline-offset-4 hover:text-(--accent)"
-            >主页项目</a
-          >或 <a
+          >
+            主页项目
+          </a>
+          或{" "}
+          <a
             href="https://github.com/zrr1999"
             class="text-(--fg) underline decoration-(--card-border) underline-offset-4 hover:text-(--accent)"
-            >GitHub</a
-          >。
+          >
+            GitHub
+          </a>
+          。
         </p>
         <div class="mt-4 flex flex-wrap gap-2">
-          {
-            upstream.map(repo => (
-              <a href={`https://github.com/${repo}`} class="chip mono">
-                {repo}
-              </a>
-            ))
-          }
+          {upstream.map(repo => (
+            <a href={`https://github.com/${repo}`} class="chip mono">
+              {repo}
+            </a>
+          ))}
         </div>
       </BentoCell>
 
@@ -156,12 +160,15 @@ const lede = stripTrailingPeriod(vision);
         delay={7}
       >
         <p class="max-w-2xl text-sm leading-relaxed text-(--muted)">
-          本站使用 Astro 与 Vite+ 构建，正文字体为 Noto Sans SC，标题与等宽字体为
-          Space Grotesk 与 IBM Plex Mono；源码开源于 <a
+          本站使用 Astro 与 Vite+ 构建，正文字体为 Noto Sans
+          SC，标题与等宽字体为 Space Grotesk 与 IBM Plex Mono；源码开源于{" "}
+          <a
             href="https://github.com/zrr1999/zrr.dev"
             class="text-(--fg) underline decoration-(--card-border) underline-offset-4 hover:text-(--accent)"
-            >zrr1999/zrr.dev</a
-          >。
+          >
+            zrr1999/zrr.dev
+          </a>
+          。
         </p>
       </BentoCell>
     </BentoGrid>
