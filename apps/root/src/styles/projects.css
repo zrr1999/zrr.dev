@@ -193,73 +193,65 @@
   width: 100%;
   display: block;
   pointer-events: auto;
-  clip-path: polygon(50% 4%, 98% 45%, 98% 55%, 50% 98%, 2% 55%, 2% 45%);
+  clip-path: polygon(
+    50% 2%,
+    85% 21%,
+    98% 44%,
+    98% 55%,
+    50% 98%,
+    2% 55%,
+    2% 44%,
+    15% 21%
+  );
   transition: transform 0.5s var(--ease);
 }
-.lit,
-.inference {
+.lit {
   opacity: 0;
-  transition: opacity 0.4s;
+  transition: opacity 0.32s;
 }
-.chosen .lit,
-.chosen .inference {
+.chosen .lit {
   opacity: 1;
 }
 .chosen .figure {
   transform: translateY(-0.72cqw);
 }
-.packets {
-  stroke-dasharray: 3 87;
-  opacity: 0;
+.chosen .byte {
+  animation: insert 0.55s var(--ease) 0.18s both;
 }
-.chosen .packets {
-  animation: move 2.4s linear 2;
-  opacity: 0.98;
+.chosen .verified,
+.chosen .branch {
+  animation: enter 0.32s var(--ease) 0.65s both;
 }
-.chosen .scene {
-  --activity: blink 2.3s steps(1, end) 2;
+.chosen .signal {
+  animation: transmit 1.25s ease-in-out 2;
 }
-.light {
-  animation: var(--activity, none);
+.multiply,
+.add {
+  transition: transform 0.52s var(--ease);
 }
-.light:nth-of-type(2) {
-  animation-delay: -0.9s;
+.project:not(.chosen) .multiply {
+  transform: translate(-10px, -5.2px);
 }
-.project .combine {
-  transform: translate(var(--dx), var(--dy));
-  transition: transform 0.5s var(--ease);
+.project:not(.chosen) .add {
+  transform: translate(10px, 5.2px);
 }
-.chosen .combine {
-  transform: none;
-}
-.chosen .inference {
-  stroke-dasharray: 110;
-  animation: ink 1.15s var(--ease) both;
-}
-@keyframes ink {
+@keyframes insert {
   from {
-    stroke-dashoffset: 110;
-  }
-  to {
-    stroke-dashoffset: 0;
+    opacity: 0;
+    transform: translate(6px, -10px);
   }
 }
-@keyframes blink {
-  0%,
-  50% {
-    fill: #a4ffff;
+@keyframes transmit {
+  0% {
+    opacity: 0;
   }
-  17%,
-  60% {
-    fill: #3e72e3;
-  }
+  25%,
   75% {
-    fill: #77faff;
+    opacity: 1;
   }
-}
-@keyframes move {
-  to {
-    stroke-dashoffset: -90;
+  100% {
+    opacity: 0;
+    transform: translateY(-50px);
   }
 }
 @keyframes enter {
@@ -272,6 +264,7 @@
     transform: none;
   }
 }
+.is-switching .chosen .prompt,
 .is-switching .chosen .detail {
   animation: enter 0.42s var(--ease) both;
 }
@@ -311,12 +304,8 @@
 [data-night] .lit {
   stroke: #709aff;
 }
-[data-night] .scene .inference,
-[data-night] #cords {
-  stroke: #759eff;
-}
-[data-night] .cell-grid {
-  stroke: #7aa5f8;
+[data-night] .trace {
+  stroke: #86acff;
 }
 @media (min-width: 681px) {
   .projects:not(:has(.chosen)) .words {
@@ -525,8 +514,5 @@
   .projects *::after {
     transition: none !important;
     animation: none !important;
-  }
-  .packets {
-    display: none;
   }
 }

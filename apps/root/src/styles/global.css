@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss/preflight.css";
 @import "@zrr-website/site-theme/brand.css";
 
 @font-face {
@@ -9,7 +9,13 @@
 }
 @font-face {
   font-family: "Noto Sans SC";
-  src: url("/fonts/noto-sans-sc.woff2") format("woff2");
+  src: url("/fonts/noto-sans-sc-core.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans SC Extra";
+  src: url("/fonts/noto-sans-sc-extra.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
@@ -49,7 +55,9 @@ body {
   background: var(--paper);
   color: var(--ink);
   line-height: normal;
-  font-family: "Space Grotesk", "Noto Sans SC", "PingFang SC", sans-serif;
+  font-family:
+    "Space Grotesk", "Noto Sans SC", "Noto Sans SC Extra", "PingFang SC",
+    sans-serif;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;

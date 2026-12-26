@@ -2,16 +2,58 @@
   <g stroke-linejoin="round">
     <use href="#glass" x="0" y="0"/>
     <path class="lit" d="M22 144 232 254Q240 258 248 254L458 144" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="2.5" stroke="#1749ff"/>
-    <g stroke-width="3" stroke-linejoin="round" fill="none">
-      <path d="M240 109V173M240 173l-46-24-34 18-29-15M240 173l46-24 34 18 29-15" opacity=".25" stroke="#7092d3" transform="translate(2 5)"/>
-      <path id="cords" d="M240 109V173M240 173l-46-24-34 18-29-15M240 173l46-24 34 18 29-15" stroke="#0e46f7" stroke-linecap="round"/>
-      <use class="packets" href="#cords" stroke="#c6f5ff" stroke-width="3.5" stroke-linecap="round"/>
+    <defs>
+      <g id="fan">
+        <circle r="14" fill="#183268" stroke="#132858" stroke-width="1.6"/>
+        <circle r="11" fill="none" stroke="#8baffc" stroke-width="4" stroke-dasharray="4.1 2.8"/>
+        <circle r="4.5" fill="url(#metal)" stroke="#182e61"/>
+      </g>
+    </defs>
+    <g fill="none" stroke-linecap="round">
+      <path d="m148 138 91 55 109-56M240 80v115" stroke="#6084c1" stroke-width="6" opacity=".24" transform="translate(2 5)"/>
+      <path d="m148 137 92 55 108-56" stroke="#647eb4" stroke-width="3"/>
+      <path class="trace" d="M240 93v100" stroke="#1749ff" stroke-width="5"/>
+      <path class="signal" d="M240 165v-9" stroke="#c3ffff" stroke-width="3"/>
     </g>
-    <ellipse cx="240" cy="175" rx="9" ry="5" stroke="#102677" stroke-width="1.3" fill="#224ad1"/>
-    <ellipse cx="240" cy="172" rx="9" ry="5" stroke="#092bb7" stroke-width="1.2" fill="#fff"/>
-    <ellipse cx="240" cy="172" rx="5" ry="2.6" fill="#074aff"/>
-    <use href="#server" x="240" y="95" transform="translate(36 15) scale(.85)"/>
-    <use href="#server" x="133" y="151"/>
-    <use href="#server" x="347" y="151"/>
+    <g transform="translate(240 93) scale(.96)">
+      <path d="M-58 0 0-30 58 0 0 30Z" stroke="#0d3ffc" stroke-width="4" fill="#5483ff"/>
+      <use href="#server"/>
+    </g>
+    <g stroke="#142954" stroke-width="1.6">
+      <path d="m76 147 75-42 83 42-82 44Z" fill="url(#shadow)" stroke="none"/>
+      <path d="M75 147v-6l67-33 62 33v5l-69 34Z" fill="url(#edgeL)"/>
+      <path d="m75 141 68-35 61 35-69 34Z" fill="url(#polish)"/>
+      <path d="m86 140 57-29 31 17-57 30Z" fill="#6881b9" stroke-width="1"/>
+      <path d="m86 140 57-29 31 17-57 30Z" fill="url(#vent)" opacity=".68"/>
+      <path d="m133 157 21-11 13 7-21 11Z" fill="url(#steel)" stroke-width=".8"/>
+      <path d="m75 140-6-49 5-4 66-34 5 2-2 52Z" fill="url(#metal)"/>
+      <g transform="matrix(1 -.52 .07 1 74 91)">
+        <rect width="68" height="50" rx="3" fill="url(#polish)"/>
+        <rect x="4" y="4" width="60" height="41" rx="1.6" fill="#183669" stroke="#082053"/>
+        <path d="m13 16 8 7-8 8m12 0h11" stroke="#a2fcff" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </g>
+      <path d="m312 152 42-30 65 15-33 28-27 9Z" fill="url(#shadow)" stroke="none"/>
+      <path d="m306 81 34-18 53 28-34 18Z" fill="url(#polish)"/>
+      <path d="m306 81 34-18 53 28-34 18Z" fill="url(#dot)" opacity=".3"/>
+      <g transform="matrix(1 .52 0 1 306 81)">
+        <rect width="53" height="68" rx="1" fill="url(#steel)"/>
+        <rect x="5" y="5" width="43" height="57" rx="1.8" fill="url(#vent)" stroke-width=".8"/>
+        <path d="M11 14h31m-31 5h31m-31 5h31" stroke="#45659d" stroke-width="2.5"/>
+        <path d="M10 53h31" stroke="#eaf6ff" stroke-width="3"/>
+      </g>
+      <g transform="matrix(1 -.52 0 1 359 109)">
+        <rect width="34" height="68" rx="1.5" fill="url(#polish)"/>
+        <use href="#fan" x="17" y="17"/>
+        <use href="#fan" x="17" y="47"/>
+        <path d="M10 64h14" stroke="#1650ff" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <path d="m179 189 61-31 61 31v7l-61 32-61-32Z" fill="url(#metal)"/>
+      <path d="m179 189 61-31 61 31-61 32Z" fill="url(#polish)"/>
+      <rect x="195" y="169" width="90" height="37" rx="7" fill="#142e84"/>
+      <rect x="195" y="165" width="90" height="37" rx="7" fill="url(#enameled)"/>
+      <rect x="198" y="168" width="84" height="31" rx="5" stroke="#77a2ff" fill="none" stroke-width=".9"/>
+      <text x="205" y="190" font-weight="700" font-size="20" fill="white" stroke="none">build</text>
+      <path class="verified" d="m260 183 5 5 10-11" fill="none" stroke="#afffff" stroke-linecap="round" stroke-width="3"/>
+    </g>
   </g>
 </svg>

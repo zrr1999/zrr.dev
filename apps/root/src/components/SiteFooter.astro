@@ -1,7 +1,7 @@
 ---
 import { ArrowUp, Mail, Rss } from "@lucide/astro";
 import { SITE_AUTHOR, copyrightText } from "@zrr-website/site-meta";
-import RssCopy from "@/components/RssCopy";
+import { BLOG_ORIGIN } from "@zrr-website/blog-posts";
 import Github from "@/assets/github.svg";
 ---
 
@@ -23,9 +23,10 @@ import Github from "@/assets/github.svg";
         <Mail class="icon" aria-hidden="true" />
         邮箱
       </a>
-      <RssCopy client:idle>
+      <a href={BLOG_ORIGIN + "/rss.xml"} title="复制 RSS 链接" data-copy>
         <Rss class="icon" aria-hidden="true" />
-      </RssCopy>
+        RSS
+      </a>
     </div>
   </div>
   <div class="colophon">

@@ -16,16 +16,6 @@
       <path d="M-16-15 0-23.4 16-15 0-6.6Z" fill="#fcfdff"/>
       <path d="M-16-15 0-23.4 16-15V2.6L0 11-16 2.6ZM-16-15 0-6.6 16-15M0-6.6V11" stroke="#1b2a50" stroke-width="1.1" fill="none"/>
     </g>
-    <g id="joined">
-      <path d="M-17-15 0-6V13L-17 4Z" fill="url(#enameled)"/>
-      <path d="M-17-15 0-6V13L-17 4Z" fill="url(#press)" opacity=".48"/>
-      <path d="M17-15 0-6V13L17 4Z" fill="#022cb3"/>
-      <path d="M17-15 0-6V13L17 4Z" fill="url(#dot)" opacity=".75"/>
-      <path d="M-17-15 0-24 17-15 0-6Z" fill="#648dff"/>
-      <path d="M-17-15 0-24 17-15 0-6Z" fill="url(#engrave)" opacity=".34"/>
-      <path d="M-17-15 0-24 17-15V4L0 13-17 4ZM-17-15 0-6 17-15M0-6V13" stroke="#031c82" stroke-width="1.1" fill="none"/>
-      <path d="M-16-15 0-6.7 16-15M-.6-5.5V12" stroke="#a8ceff" stroke-width=".95" fill="none"/>
-    </g>
     <g id="server" stroke-linejoin="round">
       <path d="m-50-3 49-27 87 38-52 27-37-4Z" fill="url(#shadow)"/>
       <path d="m-50-3 49-27 87 38-52 27-37-4Z" fill="url(#engrave)" opacity=".18"/>
@@ -46,10 +36,10 @@
         <rect x="5.5" y="6" width="40" height="29.5" rx="2.5" fill="#1a2e62" stroke="#101e44"/>
         <rect x="9" y="9" width="33" height="6.5" rx="1.35" fill="#3a5495" stroke="#0b1634" stroke-width=".85"/>
         <rect x="12" y="11.5" width="17" height="1.6" rx=".6" fill="#182a53"/>
-        <circle class="light" cx="38" cy="12.2" r="1.45" fill="#88f2ff"/>
+        <circle cx="38" cy="12.2" r="1.45" fill="#88f2ff"/>
         <rect x="9" y="18" width="33" height="6.5" rx="1.35" fill="#3a5495" stroke="#0b1634" stroke-width=".85"/>
         <rect x="12" y="20.5" width="17" height="1.6" rx=".6" fill="#182a53"/>
-        <circle class="light" cx="38" cy="21.2" r="1.45" fill="#88f2ff"/>
+        <circle cx="38" cy="21.2" r="1.45" fill="#88f2ff"/>
         <rect x="10" y="28" width="2.5" height="2.5" rx=".6" fill="#b8e3ff"/>
         <rect x="14" y="28" width="2.5" height="2.5" rx=".6" fill="#b8e3ff"/>
         <rect x="18" y="28" width="2.5" height="2.5" rx=".6" fill="#b8e3ff"/>

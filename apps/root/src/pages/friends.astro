@@ -3,7 +3,6 @@ import { ArrowDown, ArrowUpRight } from "@lucide/astro";
 import { SITE_AUTHOR } from "@zrr-website/site-meta";
 import Websites from "@/assets/websites.svg";
 import Layout from "@/components/Layout.astro";
-import CopySnippet from "@/components/CopySnippet";
 import { friends } from "@/friends";
 import "@/styles/sections.css";
 
@@ -72,7 +71,14 @@ const yourSite = JSON.stringify(
         <div>
           <p>下面是我的站点信息，按需取用。</p>
           <div class="snippet">
-            <CopySnippet client:load text={mySite} label="复制本站信息" />
+            <button
+              type="button"
+              data-copy
+              aria-label="复制本站信息"
+              class="copy-snippet"
+            >
+              复制
+            </button>
             <pre><code>{mySite}</code></pre>
           </div>
         </div>
@@ -85,7 +91,14 @@ const yourSite = JSON.stringify(
             ，把你的站点加到列表末尾。只需要填写名称和网址。
           </p>
           <div class="snippet">
-            <CopySnippet client:load text={yourSite} label="复制友链示例" />
+            <button
+              type="button"
+              data-copy
+              aria-label="复制友链示例"
+              class="copy-snippet"
+            >
+              复制
+            </button>
             <pre><code>{yourSite}</code></pre>
           </div>
           <a class="action" href={githubEdit}>
@@ -140,7 +153,7 @@ const yourSite = JSON.stringify(
     background: color-mix(in srgb, var(--blue) 5%, var(--paper));
     border: 1px solid var(--rule);
   }
-  .snippet :global(.copy-snippet) {
+  .snippet .copy-snippet {
     position: absolute;
     top: 2px;
     right: 4px;
@@ -150,7 +163,7 @@ const yourSite = JSON.stringify(
     font-weight: 550;
     color: var(--blue);
   }
-  .snippet :global(.copy-snippet:hover) {
+  .snippet .copy-snippet:hover {
     text-decoration: underline;
   }
   pre {

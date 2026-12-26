@@ -1,5 +1,5 @@
 ---
-import SiteToaster from "@/components/SiteToaster";
+import CopyFeedback from "@/components/CopyFeedback.astro";
 import Header from "@/components/Header.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import Plate from "@/assets/plate.svg";
@@ -33,7 +33,7 @@ const canonicalUrl = new URL(
     <meta name="theme-color" content="#fdfdfb" />
     <link
       rel="preload"
-      href="/fonts/noto-sans-sc.woff2"
+      href="/fonts/noto-sans-sc-core.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -116,6 +116,6 @@ const canonicalUrl = new URL(
       </main>
       <SiteFooter />
     </div>
-    <SiteToaster client:load />
+    <CopyFeedback />
   </body>
 </html>

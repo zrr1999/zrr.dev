@@ -1,6 +1,5 @@
 ---
 import { ArrowUpRight, BookOpen, Plus } from "@lucide/astro";
-import { BLOG_ORIGIN, postPath } from "@zrr-website/blog-posts";
 import { projects } from "@/projects";
 import Parts from "@/assets/home/parts.svg";
 import Spore from "@/assets/home/spore.svg";
@@ -65,10 +64,7 @@ const diagrams = { spore: Spore, manifold: Manifold, volvox: Volvox };
               ))}
             </p>
           </div>
-          <a
-            class="read"
-            href={BLOG_ORIGIN + postPath(reading.slug, undefined)}
-          >
+          <a class="read" href={reading.href}>
             <BookOpen class="icon book" aria-hidden="true" />
             <span class="kind">{reading.kind}</span>
             <span class="paper">{reading.title}</span>
@@ -96,42 +92,17 @@ const diagrams = { spore: Spore, manifold: Manifold, volvox: Volvox };
   function choose(index: number, reveal = true) {
     const selected = rows[index];
     if (selected?.classList.contains("chosen")) return;
-    const before = rows.map(row => row.getBoundingClientRect());
     group.classList.add("is-switching");
     rows.forEach((row, i) => {
       row.classList.toggle("chosen", i === index);
       buttons[i].setAttribute("aria-expanded", String(i === index));
     });
 
-    const narrow = matchMedia("(max-width: 680px)").matches;
-    if (!reduced.matches) {
-      rows.forEach((row, i) => {
-        const after = row.getBoundingClientRect();
-        const delta = before[i].top - after.top;
-        const resized = Math.abs(before[i].height - after.height) > 2;
-        if (!resized && Math.abs(delta) < 2) return;
-        const target = row.querySelector(
-          resized || narrow ? ".prompt" : ".words"
-        );
-        const offset = resized || narrow ? 6 : Math.sign(delta) * 15;
-        target?.animate(
-          [
-            { opacity: 0.3, transform: `translateY(${offset}px)` },
-            { opacity: 1, transform: "none" },
-          ],
-          { duration: 300, easing: "cubic-bezier(.18,.82,.21,1)" }
-        );
-      });
-    }
-
     if (!reveal || !selected) return;
-    const bounds = selected.getBoundingClientRect();
-    if (narrow || bounds.top < 0 || bounds.bottom > innerHeight) {
-      selected.scrollIntoView({
-        block: narrow ? "start" : "nearest",
-        behavior: reduced.matches ? "instant" : "smooth",
-      });
-    }
+    selected.scrollIntoView({
+      block: matchMedia("(max-width: 680px)").matches ? "start" : "nearest",
+      behavior: reduced.matches ? "instant" : "smooth",
+    });
   }
 
   buttons.forEach((button, index) => {
