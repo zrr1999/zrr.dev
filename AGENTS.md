@@ -16,7 +16,7 @@
 ## 网站展示
 
 - 网站统一使用“六个骨头”作为展示名，通过 `packages/site-meta` 的 `SITE_AUTHOR` 复用；中文介绍不使用简历姓名；页脚版权署名使用 `Zhan Rongrui`，通过共享的 `copyrightText()` 生成。
-- 首页以三个项目问题和配套插图为主。站点标志取自屋檐和 Volvox 的计算节点，以 `apps/root/public/favicon.svg` 为原稿，更新时同步导出 `favicon.ico`、`favicon.png` 和友链用的 `avatar.png`。顶部导航只列友链与关于，近期文章从博客源文件读取。工作与教育背景放在关于页。
+- 首页以三个项目问题和配套插图为主。页头和友链沿用「像素新芽」头像 `/avatar.png`。页脚与浏览器标签共用带有 Spore `~=` 的小屋图标 `/favicon.svg`，更新时同步导出 `favicon.ico` 和 `favicon.png`。顶部导航只列友链与关于，近期文章从博客源文件读取。工作与教育背景放在关于页。
 - 首页、友链、关于共用 `Layout`、`Header`、`SiteFooter` 和 `global.css`，包括主题偏好、本地字体与导航。内页沿用首页的蓝色笔划、等轴测插图与分隔线。友链列表和互换说明放在友链页。
 
 ## 工具链

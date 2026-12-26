@@ -138,13 +138,10 @@ nav {
   font-weight: 515;
 }
 #site-mark {
-  width: 1.5em;
-  height: 1.5em;
+  width: 1.82em;
+  height: 1.82em;
   object-fit: contain;
   flex: none;
-}
-[data-night] :is(#site-mark, .portrait img) {
-  filter: contrast(0.53) brightness(1.6);
 }
 nav a {
   display: inline-flex;
@@ -213,7 +210,9 @@ footer a {
   font-weight: 470;
   letter-spacing: -0.02em;
 }
-.portrait img {
+.portrait svg {
+  fill: var(--blue);
+  color: var(--paper);
   width: clamp(42px, 4.4cqw, 54px);
   margin: 0 0.12em 0 0;
 }
