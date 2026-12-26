@@ -1,0 +1,92 @@
+<svg viewBox="0 0 480 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <g stroke-linejoin="round">
+    <use href="#glass" x="0" y="0"/>
+    <path class="lit" d="M22 144 232 254Q240 258 248 254L458 144" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="2.5" stroke="#1749ff"/>
+    <path class="cell-grid" stroke="#5c75b3" stroke-dasharray="4 2.8" stroke-width="1.15" fill="none" d="M88 152.24l164 -85.28 M228 66.96l164 85.28 M123 170.44l164 -85.28 M193 85.16l164 85.28 M158 188.64l164 -85.28 M158 103.36l164 85.28 M193 206.84l164 -85.28 M123 121.56l164 85.28 M228 225.04l164 -85.28 M88 139.76l164 85.28 "/>
+    <g transform="translate(240 73.2)">
+      <g transform="scale(.83)">
+        <use href="#unit" x="0" y="0"/>
+      </g>
+    </g>
+    <g transform="translate(275 91.4)">
+      <g transform="scale(.83)">
+        <use href="#unit" x="0" y="0"/>
+      </g>
+    </g>
+    <g transform="translate(170 109.6)">
+      <g transform="scale(.83)">
+        <use href="#unit" x="0" y="0"/>
+      </g>
+    </g>
+    <g transform="translate(310 109.6)">
+      <g transform="scale(.83)">
+        <use href="#unit" x="0" y="0"/>
+      </g>
+    </g>
+    <g transform="translate(135 127.8)">
+      <g transform="scale(.83)">
+        <use href="#unit" x="0" y="0"/>
+      </g>
+    </g>
+    <g transform="translate(205 127.8)">
+      <g class="combine" style="--dx:-6px;--dy:-3.2px">
+        <use href="#joined" x="0" y="0"/>
+      </g>
+    </g>
+    <g transform="translate(275 127.8)">
+      <g class="combine" style="--dx:6px;--dy:-3.2px">
+        <use href="#joined" x="0" y="0"/>
+      </g>
+    </g>
+    <g transform="translate(100 146)">
+      <g transform="scale(.83)">
+        <use href="#unit" x="0" y="0"/>
+      </g>
+    </g>
+    <g transform="translate(240 146)">
+      <g class="combine" style="--dx:0px;--dy:0px">
+        <use href="#joined" x="0" y="0"/>
+      </g>
+    </g>
+    <g transform="translate(380 146)">
+      <g transform="scale(.83)">
+        <use href="#unit" x="0" y="0"/>
+      </g>
+    </g>
+    <g transform="translate(205 164.2)">
+      <g class="combine" style="--dx:-6px;--dy:3.2px">
+        <use href="#joined" x="0" y="0"/>
+      </g>
+    </g>
+    <g transform="translate(275 164.2)">
+      <g class="combine" style="--dx:6px;--dy:3.2px">
+        <use href="#joined" x="0" y="0"/>
+      </g>
+    </g>
+    <g transform="translate(345 164.2)">
+      <g transform="scale(.83)">
+        <use href="#unit" x="0" y="0"/>
+      </g>
+    </g>
+    <g transform="translate(170 182.4)">
+      <g transform="scale(.83)">
+        <use href="#unit" x="0" y="0"/>
+      </g>
+    </g>
+    <g transform="translate(310 182.4)">
+      <g transform="scale(.83)">
+        <use href="#unit" x="0" y="0"/>
+      </g>
+    </g>
+    <g transform="translate(205 200.6)">
+      <g transform="scale(.83)">
+        <use href="#unit" x="0" y="0"/>
+      </g>
+    </g>
+    <g transform="translate(240 218.8)">
+      <g transform="scale(.83)">
+        <use href="#unit" x="0" y="0"/>
+      </g>
+    </g>
+  </g>
+</svg>

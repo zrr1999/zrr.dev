@@ -13,9 +13,10 @@ export interface Props {
 
 const {
   title = `${SITE_AUTHOR}的个人主页`,
-  description = `${SITE_AUTHOR}的个人网站主页，包含博客、幻灯片等内容`,
+  description = `${SITE_AUTHOR}的个人网站，收录项目与文章。`,
   serifText,
 } = Astro.props;
+const home = Astro.url.pathname === "/";
 const canonicalUrl = new URL(
   Astro.url.pathname,
   Astro.site ?? "https://zrr.dev"
@@ -30,16 +31,25 @@ const canonicalUrl = new URL(
     <meta name="description" content={description} />
     <meta name="author" content={SITE_AUTHOR} />
     <meta name="robots" content="index, follow" />
-    <meta
-      name="theme-color"
-      content="#f6f7fb"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="theme-color"
-      content="#0b1220"
-      media="(prefers-color-scheme: dark)"
-    />
+    {home ? (
+      <slot name="head" />
+    ) : (
+      <>
+        <meta
+          name="theme-color"
+          content="#f6f7fb"
+          media="(prefers-color-scheme: light)"
+        />
+        <meta
+          name="theme-color"
+          content="#0b1220"
+          media="(prefers-color-scheme: dark)"
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href={SITE_FONTS_HREF} rel="stylesheet" />
+      </>
+    )}
     <meta name="color-scheme" content="light dark" />
     <meta name="generator" content={Astro.generator} />
     <meta property="og:title" content={title} />
@@ -53,10 +63,12 @@ const canonicalUrl = new URL(
     <meta name="twitter:description" content={description} />
     <title>{title}</title>
     <link rel="canonical" href={canonicalUrl.href} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href={SITE_FONTS_HREF} rel="stylesheet" />
+    <link
+      rel="icon"
+      href="/favicon.ico"
+      sizes="32x32 48x48 64x64 128x128 256x256"
+    />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     {serifText && <link href={serifFontHref(serifText)} rel="stylesheet" />}
   </head>
   <body class="relative min-h-dvh text-(--fg) antialiased">

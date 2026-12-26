@@ -1,0 +1,41 @@
+<svg viewBox="0 0 480 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <g stroke-linejoin="round">
+    <use href="#glass" x="0" y="0"/>
+    <path class="lit" d="M22 144 232 254Q240 258 248 254L458 144" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="2.5" stroke="#1749ff"/>
+    <g fill="none" stroke-linejoin="round">
+      <path d="M172 112L240 67M308 112L240 67M116 152L172 112M193 181L172 112M287 181L308 112M364 152L308 112" stroke="#7894cc" stroke-width="4.8" opacity=".38" transform="translate(2 9)"/>
+      <path d="M172 112L240 67M308 112L240 67M116 152L172 112M193 181L172 112M287 181L308 112M364 152L308 112" stroke="#142444" transform="translate(0 3)" stroke-width="3.3"/>
+      <path class="inference" d="M172 112L240 67M308 112L240 67M116 152L172 112M193 181L172 112M287 181L308 112M364 152L308 112" stroke="#1751ff" transform="translate(0 3)" stroke-width="3.3"/>
+    </g>
+    <g transform="translate(240 67) scale(1.26)">
+      <use href="#chip" x="0" y="0"/>
+      <ellipse rx="20.5" ry="13.6" fill="url(#enameled)" stroke="#071972" stroke-width="1.35"/>
+      <path d="M-16-6Q0-19 16-6" fill="none" stroke="#97beff" stroke-width="1.15"/>
+      <path d="M-7 0H7 M0-6V6" stroke="#fff" stroke-width="2.9" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(172 112) scale(1.075)">
+      <use href="#chip" x="0" y="0"/>
+      <path d="M-6-5 6 5M-6 5 6-5" stroke="#101a33" stroke-width="2.9" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(308 112) scale(1.075)">
+      <use href="#chip" x="0" y="0"/>
+      <path d="M-7 0H7" stroke="#101a33" stroke-width="2.9" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(116 152) scale(1.075)">
+      <use href="#chip" x="0" y="0"/>
+      <text text-anchor="middle" y="5.9" font-size="21" font-family="Georgia,serif" font-weight="600" font-style="italic" fill="#0c1834">x</text>
+    </g>
+    <g transform="translate(193 181) scale(1.075)">
+      <use href="#chip" x="0" y="0"/>
+      <text text-anchor="middle" y="5.9" font-size="21" font-family="Georgia,serif" font-weight="600" font-style="italic" fill="#0c1834">y</text>
+    </g>
+    <g transform="translate(287 181) scale(1.075)">
+      <use href="#chip" x="0" y="0"/>
+      <text text-anchor="middle" y="5.9" font-size="21" font-family="Georgia,serif" font-weight="600" font-style="italic" fill="#0c1834">z</text>
+    </g>
+    <g transform="translate(364 152) scale(1.075)">
+      <use href="#chip" x="0" y="0"/>
+      <text text-anchor="middle" y="5.9" font-size="21" font-family="Georgia,serif" font-weight="600" font-style="normal" fill="#0c1834">1</text>
+    </g>
+  </g>
+</svg>

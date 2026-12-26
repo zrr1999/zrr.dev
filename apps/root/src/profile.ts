@@ -61,22 +61,3 @@ export const researchDirections = [
       "长期目标是递归自我改进（RSI）。计划从数值差异诊断切入，让系统根据失败记录提出工具或工作流的修改，再用独立任务与固定预算检验收益，追踪多轮改进、迁移和回归。",
   },
 ] as const;
-
-export type ResearchDirectionId = (typeof researchDirections)[number]["id"];
-
-export function researchDirection(
-  id: ResearchDirectionId
-): (typeof researchDirections)[number] {
-  switch (id) {
-    case "infrastructure":
-      return researchDirections[0];
-    case "collaboration":
-      return researchDirections[1];
-    case "self-improvement":
-      return researchDirections[2];
-    default: {
-      const _exhaustive: never = id;
-      throw new Error(`unknown research direction: ${String(_exhaustive)}`);
-    }
-  }
-}

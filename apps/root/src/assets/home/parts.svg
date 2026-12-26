@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+  <defs>
+    <linearGradient id="polish" x1="0" x2=".7" y1="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".48" stop-color="#ecf2ff"/>
+      <stop offset=".64" stop-color="#fff"/>
+      <stop offset="1" stop-color="#dfe9ff"/>
+    </linearGradient>
+    <linearGradient id="edgeL">
+      <stop stop-color="#889ed0"/>
+      <stop offset=".16" stop-color="#f4f7ff"/>
+      <stop offset=".76" stop-color="#b1c7fb"/>
+      <stop offset="1" stop-color="#f9fcff"/>
+    </linearGradient>
+    <linearGradient id="edgeR">
+      <stop stop-color="#94ace0"/>
+      <stop offset=".36" stop-color="#f3f5ff"/>
+      <stop offset=".66" stop-color="#c1d0ee"/>
+      <stop offset=".95" stop-color="#c6d8fd"/>
+      <stop offset="1" stop-color="#99acd4"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="1" x2=".58" y2=".12">
+      <stop stop-color="#7088c8"/>
+      <stop offset=".55" stop-color="#b9cdff"/>
+      <stop offset="1" stop-color="#ecf3ff"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2=".18" y2="1">
+      <stop stop-color="#dae9ff"/>
+      <stop offset="1" stop-color="#91aae0"/>
+    </linearGradient>
+    <linearGradient id="enameled" x1=".2" y1="0" x2=".45" y2="1">
+      <stop stop-color="#5987ff"/>
+      <stop offset=".52" stop-color="#164dff"/>
+      <stop offset="1" stop-color="#002cd5"/>
+    </linearGradient>
+    <linearGradient id="shadow" x1="0" x2=".95" y1=".36" y2=".85">
+      <stop stop-color="#284ca8" stop-opacity=".45"/>
+      <stop offset=".74" stop-color="#5878ce" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#5878ce" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0" x2=".85" y1=".1" y2=".9">
+      <stop stop-color="#fff" stop-opacity=".94"/>
+      <stop offset="1" stop-color="#e8f0ff" stop-opacity=".66"/>
+    </linearGradient>
+    <pattern id="dot" width="3.1" height="3.1" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".58" fill="#193064"/>
+    </pattern>
+    <pattern id="press" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M-1 3 3 -1 M1 5 5 1" stroke="#000e38" fill="none" stroke-width=".58"/>
+    </pattern>
+    <pattern id="shave" width="2.8" height="2.8" patternUnits="userSpaceOnUse">
+      <path d="M0 0V2.8" stroke="#263a6a" stroke-width="1.25"/>
+    </pattern>
+    <pattern id="engrave" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 3 5 M1 -1 5 3" stroke="#04245c" fill="none" stroke-width=".55"/>
+    </pattern>
+    <pattern id="vent" width="3" height="3" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r=".8" fill="#15244a"/>
+    </pattern>
+    <path id="facet" d="M24 137 Q18 141 25 145 L231 252 Q240 257 249 252 L455 145 Q462 141 456 137 L249 30 Q240 25 231 30 Z"/>
+    <path id="bevel" d="M21.5 141V150 Q21.5 153 26 155 L231 262 Q240 267 249 262 L454 155 Q458.5 153 458.5 150 V141 L240 254 Z"/>
+    <g id="tap">
+      <ellipse rx="5" ry="2.7" fill="#fff" stroke="#59709b" stroke-width=".8"/>
+      <ellipse rx="2.9" ry="1.55" fill="#90a4cb"/>
+      <path d="M-2.5 .3Q0-1.8 2.5 .3" stroke="#304978" stroke-width=".9" fill="none"/>
+    </g>
+    <g id="glass" stroke-linejoin="round">
+      <use href="#facet" transform="translate(6 16)" fill="url(#shadow)" opacity=".24"/>
+      <use href="#bevel" fill="url(#edgeR)" stroke="#162647" stroke-width="1.35"/>
+      <path d="M22 142V150 Q22 153 26 155 L231 262 Q236 264 240 264 V254 Z" fill="url(#edgeL)"/>
+      <use href="#bevel" fill="url(#shave)" opacity=".34"/>
+      <path d="M23 150 232 259 Q240 264 248 259 L457 150" fill="none" stroke="#fff" stroke-width="1.6"/>
+      <path d="M22 141V150 Q22 153 26 155 L231 262 Q240 267 249 262 L454 155 Q458 153 458 150 V141" fill="none" stroke="#182c59" stroke-width="1.1"/>
+      <use href="#facet" fill="url(#base)" stroke="var(--border,#12264f)" stroke-width="1.45"/>
+      <use href="#facet" fill="url(#dot)" opacity=".17"/>
+      <use href="#facet" transform="translate(9.6 5.65) scale(.96)" fill="none" stroke="#94abd9" stroke-width=".8"/>
+      <use href="#facet" transform="translate(13.2 7.75) scale(.945)" fill="none" stroke="var(--rim,#fff)" stroke-width="2"/>
+      <path d="M84 174 195 49l32-16L114 189zM129 197 270 41l9 5-141 155zM246 252 377 96l9 5-109 135z" fill="#fff" opacity="var(--glare,.52)"/>
+      <g opacity=".72">
+        <use href="#tap" x="240" y="41"/>
+        <use href="#tap" x="240" y="241"/>
+        <use href="#tap" x="47" y="141"/>
+        <use href="#tap" x="433" y="141"/>
+      </g>
+    </g>
+    <g id="chip">
+      <ellipse cx="5" cy="10" rx="25" ry="14" fill="url(#shadow)" opacity=".68"/>
+      <path d="M-21 0v5a21 14 0 0 0 42 0V0" fill="url(#metal)" stroke="#162341" stroke-width="1.8"/>
+      <path d="M-21 0v5a21 14 0 0 0 42 0V0" fill="url(#shave)" opacity=".66"/>
+      <ellipse rx="21" ry="14" fill="url(#polish)" stroke="#101e38" stroke-width="1.7"/>
+      <ellipse rx="18.1" ry="12" stroke="white" fill="none"/>
+    </g>
+    <g id="unit">
+      <path d="m-16 0 19-6 30 19-18 10-17-6" fill="url(#shadow)"/>
+      <path d="M-16-15 0-6.6V11L-16 2.6Z" fill="#bfd0f6"/>
+      <path d="M-16-15 0-6.6V11L-16 2.6Z" fill="url(#press)" opacity=".44"/>
+      <path d="M16-15 0-6.6V11L16 2.6Z" fill="#8aa8e3"/>
+      <path d="M16-15 0-6.6V11L16 2.6Z" fill="url(#dot)" opacity=".6"/>
+      <path d="M-16-15 0-23.4 16-15 0-6.6Z" fill="#fcfdff"/>
+      <path d="M-16-15 0-23.4 16-15V2.6L0 11-16 2.6ZM-16-15 0-6.6 16-15M0-6.6V11" stroke="#1b2a50" stroke-width="1.1" fill="none"/>
+    </g>
+    <g id="joined">
+      <path d="M-17-15 0-6V13L-17 4Z" fill="url(#enameled)"/>
+      <path d="M-17-15 0-6V13L-17 4Z" fill="url(#press)" opacity=".48"/>
+      <path d="M17-15 0-6V13L17 4Z" fill="#022cb3"/>
+      <path d="M17-15 0-6V13L17 4Z" fill="url(#dot)" opacity=".75"/>
+      <path d="M-17-15 0-24 17-15 0-6Z" fill="#648dff"/>
+      <path d="M-17-15 0-24 17-15 0-6Z" fill="url(#engrave)" opacity=".34"/>
+      <path d="M-17-15 0-24 17-15V4L0 13-17 4ZM-17-15 0-6 17-15M0-6V13" stroke="#031c82" stroke-width="1.1" fill="none"/>
+      <path d="M-16-15 0-6.7 16-15M-.6-5.5V12" stroke="#a8ceff" stroke-width=".95" fill="none"/>
+    </g>
+    <g id="server" stroke-linejoin="round">
+      <path d="m-50-3 49-27 87 38-52 27-37-4Z" fill="url(#shadow)"/>
+      <path d="m-50-3 49-27 87 38-52 27-37-4Z" fill="url(#engrave)" opacity=".18"/>
+      <path d="M-46-7V0l5 2 6-3v-7zM-4 16v9l5 2 5-3v-7zM41-5v7l5 2 4-4v-7z" fill="#19284f" stroke="#16223e"/>
+      <g transform="matrix(1 .52 0 1 -50 -43)">
+        <rect x="0" y="0" width="51" height="42" rx="2.2" fill="url(#metal)" stroke="#121c39" stroke-width="1.5"/>
+        <path d="M2 39V2H48" fill="none" stroke="#fff" stroke-width="1.1"/>
+        <rect x="4" y="5" width="43" height="32" rx="2" fill="url(#vent)" opacity=".94"/>
+        <rect x="9" y="11" width="31" height="20" rx="2" fill="#889fd6" stroke="#526897" stroke-width=".55"/>
+        <path d="M12 14h25" stroke="#152a5b" stroke-width="2.15" stroke-linecap="round"/>
+        <path d="M12 18h25" stroke="#152a5b" stroke-width="2.15" stroke-linecap="round"/>
+        <path d="M12 22h25" stroke="#152a5b" stroke-width="2.15" stroke-linecap="round"/>
+        <path d="M12 26h25" stroke="#152a5b" stroke-width="2.15" stroke-linecap="round"/>
+      </g>
+      <g transform="matrix(1 -.52 0 1 1 -16.5)">
+        <rect width="51" height="42" rx="2.5" fill="url(#steel)" stroke="#102044" stroke-width="1.55"/>
+        <rect x="2.25" y="2.25" width="46.5" height="37.5" rx="2" fill="none" stroke="#e1efff" stroke-width=".86"/>
+        <rect x="5.5" y="6" width="40" height="29.5" rx="2.5" fill="#1a2e62" stroke="#101e44"/>
+        <rect x="9" y="9" width="33" height="6.5" rx="1.35" fill="#3a5495" stroke="#0b1634" stroke-width=".85"/>
+        <rect x="12" y="11.5" width="17" height="1.6" rx=".6" fill="#182a53"/>
+        <circle class="light" cx="38" cy="12.2" r="1.45" fill="#88f2ff"/>
+        <rect x="9" y="18" width="33" height="6.5" rx="1.35" fill="#3a5495" stroke="#0b1634" stroke-width=".85"/>
+        <rect x="12" y="20.5" width="17" height="1.6" rx=".6" fill="#182a53"/>
+        <circle class="light" cx="38" cy="21.2" r="1.45" fill="#88f2ff"/>
+        <rect x="10" y="28" width="2.5" height="2.5" rx=".6" fill="#b8e3ff"/>
+        <rect x="14" y="28" width="2.5" height="2.5" rx=".6" fill="#b8e3ff"/>
+        <rect x="18" y="28" width="2.5" height="2.5" rx=".6" fill="#b8e3ff"/>
+        <rect x="22" y="28" width="2.5" height="2.5" rx=".6" fill="#b8e3ff"/>
+        <rect x="26" y="28" width="2.5" height="2.5" rx=".6" fill="#b8e3ff"/>
+        <circle cx="38" cy="29.5" r="2.3" fill="#2a60f0" stroke="#badfff" stroke-width=".8"/>
+        <circle cx="4" cy="4" r=".9" fill="#163264"/>
+        <circle cx="47" cy="4" r=".9" fill="#163264"/>
+        <circle cx="4" cy="38" r=".9" fill="#163264"/>
+        <circle cx="47" cy="38" r=".9" fill="#163264"/>
+      </g>
+      <path d="m-49.8-43.4 49-25.4q1.6-1.2 3.5 0l48.8 25.4-49 25.7q-1.5 1-3 0Z" stroke="#122148" stroke-width="1.5" fill="url(#polish)"/>
+      <path d="M-47-43 0-67 48-43 1-19Z" fill="url(#dot)" opacity=".27"/>
+      <path d="M-47-43 1-18 49-43" fill="none" stroke="white" stroke-width="1.2"/>
+      <g transform="matrix(1 .52 -1 .52 0 -67)">
+        <rect x="10" y="12" width="2.1" height="21" rx="1.05" fill="#304d8b"/>
+        <rect x="14.4" y="12" width="2.1" height="21" rx="1.05" fill="#304d8b"/>
+        <rect x="18.8" y="12" width="2.1" height="21" rx="1.05" fill="#304d8b"/>
+        <rect x="23.2" y="12" width="2.1" height="21" rx="1.05" fill="#304d8b"/>
+        <rect x="27.6" y="12" width="2.1" height="21" rx="1.05" fill="#304d8b"/>
+        <rect x="32" y="12" width="2.1" height="21" rx="1.05" fill="#304d8b"/>
+      </g>
+    </g>
+  </defs>
+</svg>
