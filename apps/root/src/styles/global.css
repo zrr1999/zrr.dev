@@ -192,7 +192,6 @@ footer {
   border-top: 1px solid var(--rule);
 }
 .tail,
-.portrait,
 .elsewhere,
 .colophon,
 footer a {
@@ -203,20 +202,14 @@ footer a {
   gap: 3.6cqw;
   padding-block: 3.1cqw;
 }
-.portrait {
-  gap: 1cqw;
+.footer-author {
+  display: block;
   font-size: 15px;
   color: var(--soft);
   font-weight: 470;
   letter-spacing: -0.02em;
 }
-.portrait svg {
-  fill: var(--blue);
-  color: var(--paper);
-  width: clamp(42px, 4.4cqw, 54px);
-  margin: 0 0.12em 0 0;
-}
-.portrait strong {
+.footer-author strong {
   display: block;
   color: var(--ink);
   font-weight: 730;
@@ -300,9 +293,6 @@ footer a {
   .elsewhere {
     gap: 18px;
   }
-  .portrait {
-    gap: 10px;
-  }
 }
 @media (max-width: 750px) {
   .tail {
@@ -343,7 +333,7 @@ footer a {
     justify-content: space-between;
     padding-block: 21px;
   }
-  .portrait strong {
+  .footer-author strong {
     font-size: 17px;
   }
   .elsewhere {
@@ -361,9 +351,8 @@ footer a {
   }
 }
 @media (max-width: 500px) {
-  .portrait {
+  .footer-author {
     font-size: 14px;
-    gap: 6px;
   }
   .elsewhere {
     gap: 11px;
