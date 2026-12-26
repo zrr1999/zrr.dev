@@ -3,9 +3,10 @@ import { copyText } from "@/lib/clipboard";
 
 interface Props {
   text: string;
+  label: string;
 }
 
-export default function CopySnippet({ text }: Props) {
+export default function CopySnippet({ text, label }: Props) {
   async function handleClick() {
     const ok = await copyText(text);
     if (ok) {
@@ -18,8 +19,8 @@ export default function CopySnippet({ text }: Props) {
   return (
     <button
       type="button"
-      aria-label="复制代码"
-      className="mono text-xs text-(--subtle) transition-colors hover:text-(--accent)"
+      aria-label={label}
+      className="copy-snippet"
       onClick={handleClick}
     >
       复制

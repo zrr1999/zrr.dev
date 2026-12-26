@@ -1,12 +1,9 @@
 ---
-import { ArrowUp, ArrowUpRight, Mail, Moon, Rss, Sun } from "@lucide/astro";
+import { ArrowUpRight } from "@lucide/astro";
 import { BLOG_ORIGIN } from "@zrr-website/blog-posts";
-import { SITE_AUTHOR, copyrightText } from "@zrr-website/site-meta";
+import { SITE_AUTHOR } from "@zrr-website/site-meta";
 import Layout from "@/components/Layout.astro";
 import ProjectQuestions from "@/components/ProjectQuestions.astro";
-import RssCopy from "@/components/RssCopy";
-import Github from "@/assets/home/github.svg";
-import sprout from "@/assets/home/sprout.png";
 import { fetchRecentPosts } from "@/lib/recentPosts";
 import "@/styles/home.css";
 
@@ -17,140 +14,31 @@ const posts = await fetchRecentPosts(5);
   title={`${SITE_AUTHOR} · zrr.dev`}
   description="我在做一门编程语言，也在研究怎么管理机器、优化计算。这里有 Spore、Manifold、Volvox 和我的写作。"
 >
-  <Fragment slot="head">
-    <meta name="theme-color" content="#fdfdfb" />
-    <link
-      rel="preload"
-      href="/fonts/noto-sans-sc-home.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <script is:inline>
-      (() => {
-        let dark = matchMedia("(prefers-color-scheme: dark)").matches;
-        try {
-          const saved = localStorage.getItem("zrr-reading-night");
-          if (saved !== null) dark = saved === "on";
-        } catch {}
-        document.documentElement.toggleAttribute("data-night", dark);
-        if (dark)
-          document.querySelector('meta[name="theme-color"]').content =
-            "#0e1523";
-      })();
-    </script>
-  </Fragment>
-  <div class="page" id="top">
-    <a class="skip" href="#questions">
-      跳到正文
-    </a>
-    <header>
-      <h1>
-        <a href="/" class="brand">
-          <img
-            src={sprout.src}
-            width="192"
-            height="192"
-            alt=""
-            id="site-mark"
-            loading="eager"
-          />
-          <span>{SITE_AUTHOR}</span>
-        </a>
-      </h1>
-      <nav aria-label="站点导航">
-        <a href="/friends">友链</a>
-        <a href="/about">关于</a>
-      </nav>
-      <button
-        type="button"
-        class="theme"
-        aria-label="深色模式"
-        aria-pressed="false"
-      >
-        <Moon class="icon moon" aria-hidden="true" />
-        <Sun class="icon sun" aria-hidden="true" />
-      </button>
-    </header>
-
-    <main id="questions">
-      <ProjectQuestions />
-      <section id="writing" aria-labelledby="recent">
-        <div class="writing-head">
-          <h2 id="recent">最近写作</h2>
-          <a href={BLOG_ORIGIN} class="all-posts">
-            全部文章
-            <ArrowUpRight class="icon" aria-hidden="true" />
-          </a>
-        </div>
-        {posts.length ? (
-          <ul>
-            {posts.map(post => (
-              <li>
-                <a class="post" href={post.href}>
-                  <time datetime={post.date}>
-                    {post.date.replaceAll("-", ".")}
-                  </time>
-                  <span>{post.title}</span>
-                  <ArrowUpRight class="icon diagonal" aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>这里记录编程语言、AI 系统与工程实践。</p>
-        )}
-      </section>
-    </main>
-
-    <footer>
-      <div class="tail">
-        <a href="/about" class="portrait">
-          <img src={sprout.src} width="192" height="192" alt="" />
-          <span>
-            <strong>{SITE_AUTHOR}</strong>@zrr1999
-          </span>
-        </a>
-        <p>一个人能搭起怎样的计算系统？</p>
-        <div class="elsewhere">
-          <a href="https://github.com/zrr1999">
-            <Github class="icon" />
-            GitHub
-          </a>
-          <a href="mailto:me@zrr.dev">
-            <Mail class="icon" aria-hidden="true" />
-            邮箱
-          </a>
-          <RssCopy client:idle>
-            <Rss class="icon" aria-hidden="true" />
-          </RssCopy>
-        </div>
-      </div>
-      <div class="colophon">
-        <span>{copyrightText()}</span>
-        <a href="#top">
-          回到顶部 <ArrowUp class="icon" aria-hidden="true" />
-        </a>
-      </div>
-    </footer>
-  </div>
+  <ProjectQuestions />
+  <section id="writing" aria-labelledby="recent">
+    <div class="writing-head">
+      <h2 id="recent" class="section-title">
+        最近写作
+      </h2>
+      <a href={BLOG_ORIGIN} class="action">
+        全部文章
+        <ArrowUpRight class="icon" aria-hidden="true" />
+      </a>
+    </div>
+    {posts.length ? (
+      <ul>
+        {posts.map(post => (
+          <li>
+            <a class="post" href={post.href}>
+              <time datetime={post.date}>{post.date.replaceAll("-", ".")}</time>
+              <span>{post.title}</span>
+              <ArrowUpRight class="icon diagonal" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>这里记录编程语言、AI 系统与工程实践。</p>
+    )}
+  </section>
 </Layout>
-
-<script>
-  const toggle = document.querySelector<HTMLButtonElement>(".theme")!;
-  const root = document.documentElement;
-  const color = document.querySelector<HTMLMetaElement>(
-    'meta[name="theme-color"]'
-  )!;
-  toggle.setAttribute("aria-pressed", String(root.hasAttribute("data-night")));
-  toggle.addEventListener("click", () => {
-    const dark = root.toggleAttribute("data-night");
-    toggle.setAttribute("aria-pressed", String(dark));
-    color.content = dark ? "#0e1523" : "#fdfdfb";
-    try {
-      localStorage.setItem("zrr-reading-night", dark ? "on" : "off");
-    } catch {
-      // The in-page toggle also works with storage disabled.
-    }
-  });
-</script>

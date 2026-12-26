@@ -12,7 +12,7 @@ const diagrams = { spore: Spore, manifold: Manifold, volvox: Volvox };
 ---
 
 <Parts class="source" />
-<div class="projects">
+<div class="projects" id="projects">
   {projects.map((project, index) => {
     const { id, name, question, summary, intro, detail, reading } = project;
     const [first, lead, keyword, end] = question;

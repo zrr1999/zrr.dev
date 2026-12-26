@@ -1,27 +1,18 @@
 ---
-import Layout from "@/components/Layout.astro";
-import Header from "@/components/Header.astro";
-import PageContent from "@/components/PageContent.astro";
-import BentoGrid from "@/components/BentoGrid.astro";
-import BentoCell from "@/components/BentoCell.astro";
-import SiteFooter from "@/components/SiteFooter.astro";
+import { ArrowUpRight, BookOpen, Mail, Rss } from "@lucide/astro";
+import { BLOG_ORIGIN } from "@zrr-website/blog-posts";
 import { SITE_AUTHOR } from "@zrr-website/site-meta";
-import { stripTrailingPeriod } from "@/lib/serifFont";
+import Github from "@/assets/github.svg";
+import Workstation from "@/assets/workstation.svg";
+import Layout from "@/components/Layout.astro";
 import {
-  vision,
   background,
-  currentRole,
-  school,
-  researchDirections,
   experiences,
+  researchDirections,
+  school,
+  vision,
 } from "@/profile";
-
-const contacts = [
-  { name: "GitHub", href: "https://github.com/zrr1999", note: "zrr1999" },
-  { name: "邮箱", href: "mailto:me@zrr.dev", note: "me@zrr.dev" },
-  { name: "博客", href: "https://blog.zrr.dev", note: "blog.zrr.dev" },
-  { name: "RSS", href: "https://blog.zrr.dev/rss.xml", note: "订阅最新文章" },
-];
+import "@/styles/sections.css";
 
 const upstream = [
   "pytorch/pytorch",
@@ -30,149 +21,144 @@ const upstream = [
   "astral-sh/uv",
   "lepture/mistune",
 ];
-const heading = "关于";
-const lede = stripTrailingPeriod(vision);
 ---
 
 <Layout
   title={`关于 — ${SITE_AUTHOR}`}
   description={`关于${SITE_AUTHOR}。${vision}`}
-  serifText={heading + lede}
 >
-  <Header />
+  <div class="page-intro">
+    <div>
+      <h1>
+        嗨，我是<span class="key">{SITE_AUTHOR}</span>
+      </h1>
+      <p>我在做自己的编程语言、深度学习框架和智能体系统。</p>
+      <p>我想{vision}</p>
+      <div class="contacts">
+        <a class="action" href="mailto:me@zrr.dev">
+          <Mail class="icon" aria-hidden="true" />
+          me@zrr.dev
+        </a>
+        <a class="action" href="https://github.com/zrr1999">
+          <Github class="icon" />
+          GitHub
+        </a>
+        <a class="action" href={BLOG_ORIGIN}>
+          <BookOpen class="icon" aria-hidden="true" />
+          博客
+        </a>
+        <a class="action" href={BLOG_ORIGIN + "/rss.xml"}>
+          <Rss class="icon" aria-hidden="true" />
+          RSS
+        </a>
+      </div>
+    </div>
+    <Workstation class="scene" />
+  </div>
 
-  <PageContent>
-    <BentoGrid>
-      <BentoCell
-        tone="tint"
-        span="col-span-1 md:col-span-6 lg:col-span-8"
-        delay={0}
-      >
-        <h1 class="bento-title">{heading}</h1>
-        <p class="bento-headline mt-4">{lede}</p>
-        <p class="bento-lede bento-muted mt-5 max-w-2xl">
-          嗨，我是{SITE_AUTHOR}，现在在{currentRole.org}
-          {currentRole.group}
-          ，也持续构建自己的编程语言、深度学习框架和智能体系统。{background}
-        </p>
-        <p class="mono mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-(--subtle)">
-          <span>{currentRole.community}</span>
-          <span>{school} 计算机硕士</span>
-        </p>
-      </BentoCell>
-
-      <BentoCell
-        tone="plain"
-        label="联系"
-        span="col-span-1 md:col-span-6 lg:col-span-4"
-        delay={1}
-      >
-        <div class="flex flex-1 flex-col">
-          {contacts.map(contact => (
-            <a
-              href={contact.href}
-              class="flex items-baseline justify-between gap-4 border-t border-(--card-border) py-3 first:border-t-0 first:pt-0 last:pb-0"
-            >
-              <span class="text-[15px] font-medium">{contact.name}</span>
-              <span class="mono text-xs text-(--subtle)">{contact.note}</span>
-            </a>
-          ))}
+  <section id="research" class="chapter" aria-labelledby="directions">
+    <h2 id="directions" class="section-title">
+      研究方向
+    </h2>
+    {researchDirections.map(direction => (
+      <div class="entry" id={direction.id}>
+        <h3>{direction.title}</h3>
+        <div>
+          <p class="research-question">{direction.question}</p>
+          <p>{direction.detail}</p>
         </div>
-      </BentoCell>
+      </div>
+    ))}
+  </section>
 
-      {researchDirections.map((direction, index) => {
-        const last = index === researchDirections.length - 1;
-        return (
-          <BentoCell
-            id={index === 0 ? "research" : undefined}
-            tone={last ? "accent" : "plain"}
-            span={
-              last
-                ? "col-span-1 md:col-span-6 lg:col-span-12"
-                : index === 0
-                  ? "col-span-1 md:col-span-6 lg:col-span-7"
-                  : "col-span-1 md:col-span-6 lg:col-span-5"
-            }
-            delay={2 + index}
-          >
-            <h2 class="bento-heading">{direction.title}</h2>
-            <p class="mt-3 text-base leading-relaxed">{direction.question}</p>
-            <p class="bento-muted mt-3 text-sm leading-relaxed">
-              {direction.detail}
-            </p>
-          </BentoCell>
-        );
-      })}
-
-      <BentoCell
-        tone="tint"
-        label="经历"
-        span="col-span-1 md:col-span-6 lg:col-span-7"
-        delay={5}
-      >
-        {experiences.map(item => (
-          <div class="border-t border-(--card-border) py-4 first:border-t-0 first:pt-0 last:pb-0">
-            <p class="mono text-xs text-(--subtle)">{item.period}</p>
-            <p class="mt-1 text-[15px] font-medium">{item.title}</p>
-            <p class="bento-muted mt-1 text-sm leading-relaxed">
-              {item.detail}
-            </p>
-          </div>
-        ))}
-      </BentoCell>
-
-      <BentoCell
-        tone="plain"
-        label="开源"
-        span="col-span-1 md:col-span-6 lg:col-span-5"
-        delay={6}
-      >
-        <p class="bento-muted text-sm leading-relaxed">
-          习惯把工作和研究中遇到的问题修回上游。个人项目见
-          <a
-            href="/#projects"
-            class="text-(--fg) underline decoration-(--card-border) underline-offset-4 hover:text-(--accent)"
-          >
-            主页项目
-          </a>
-          或{" "}
-          <a
-            href="https://github.com/zrr1999"
-            class="text-(--fg) underline decoration-(--card-border) underline-offset-4 hover:text-(--accent)"
-          >
-            GitHub
-          </a>
-          。
-        </p>
-        <div class="mt-4 flex flex-wrap gap-2">
-          {upstream.map(repo => (
-            <a href={`https://github.com/${repo}`} class="chip mono">
-              {repo}
-            </a>
-          ))}
+  <section class="chapter" aria-labelledby="experience">
+    <h2 class="section-title" id="experience">
+      经历
+    </h2>
+    <p>{background}</p>
+    {experiences.map(item => (
+      <div class="entry">
+        <span class="period">{item.period}</span>
+        <div>
+          <h3>{item.title}</h3>
+          <p>{item.detail}</p>
         </div>
-      </BentoCell>
+      </div>
+    ))}
+    <div class="entry">
+      <span class="period">教育</span>
+      <h3>{school} · 计算机硕士</h3>
+    </div>
+  </section>
 
-      <BentoCell
-        tone="plain"
-        label="本站"
-        span="col-span-1 md:col-span-6 lg:col-span-12"
-        delay={7}
-      >
-        <p class="max-w-2xl text-sm leading-relaxed text-(--muted)">
-          本站使用 Astro 与 Vite+ 构建，正文字体为 Noto Sans
-          SC，标题与等宽字体为 Space Grotesk 与 IBM Plex Mono；源码开源于{" "}
-          <a
-            href="https://github.com/zrr1999/zrr.dev"
-            class="text-(--fg) underline decoration-(--card-border) underline-offset-4 hover:text-(--accent)"
-          >
-            zrr1999/zrr.dev
+  <section class="chapter" aria-labelledby="open-source">
+    <h2 class="section-title" id="open-source">
+      开源
+    </h2>
+    <p>
+      我习惯把工作和研究中遇到的问题修回上游。自己的项目放在
+      <a href="/#projects">首页</a>和{" "}
+      <a href="https://github.com/zrr1999">GitHub</a>。
+    </p>
+    <ul class="upstream">
+      {upstream.map(repo => (
+        <li>
+          <a href={`https://github.com/${repo}`}>
+            {repo}
+            <ArrowUpRight class="icon" aria-hidden="true" />
           </a>
-          。
-        </p>
-      </BentoCell>
-    </BentoGrid>
-
-    <SiteFooter showHome />
-  </PageContent>
+        </li>
+      ))}
+    </ul>
+    <p>
+      本站用 Astro 和 Vite+ 构建，字体为 Noto Sans SC 和 Space Grotesk。源码见{" "}
+      <a href="https://github.com/zrr1999/zrr.dev">zrr1999/zrr.dev</a>。
+    </p>
+  </section>
 </Layout>
+
+<style>
+  .contacts,
+  .upstream {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: clamp(15px, 2.2cqw, 28px);
+  }
+  .contacts {
+    margin-top: 1.25cqw;
+  }
+  @media (max-width: 370px) {
+    .contacts :global(svg) {
+      display: none;
+    }
+  }
+  .research-question {
+    color: var(--ink);
+    font-size: clamp(18px, 1.95cqw, 23px);
+    font-weight: 625;
+    line-height: 1.52;
+    text-wrap: balance;
+    word-break: auto-phrase;
+    letter-spacing: -0.018em;
+  }
+  .period {
+    font-variant-numeric: tabular-nums;
+    color: var(--soft);
+    font-weight: 500;
+  }
+  .upstream {
+    margin-block: 0.6em 1em;
+  }
+  .upstream a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 0.25em;
+    font-weight: 550;
+    color: var(--blue);
+  }
+  .upstream a:hover {
+    text-decoration: underline;
+  }
+</style>

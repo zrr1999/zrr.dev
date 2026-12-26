@@ -3,7 +3,7 @@ import { copyText } from "@/lib/clipboard";
 
 const RSS_URL = "https://blog.zrr.dev/rss.xml";
 
-export default function RssCopy({ children }: { children?: React.ReactNode }) {
+export default function RssCopy({ children }: { children: React.ReactNode }) {
   async function handleClick(event: React.MouseEvent<HTMLAnchorElement>) {
     // 保留修饰键点击（新标签打开等）与右键菜单的原生行为
     if (
@@ -25,12 +25,7 @@ export default function RssCopy({ children }: { children?: React.ReactNode }) {
   }
 
   return (
-    <a
-      className="transition-colors hover:text-(--fg)"
-      href={RSS_URL}
-      title="复制 RSS 链接"
-      onClick={handleClick}
-    >
+    <a href={RSS_URL} title="复制 RSS 链接" onClick={handleClick}>
       {children}RSS
     </a>
   );

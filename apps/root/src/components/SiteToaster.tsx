@@ -11,7 +11,7 @@ export default function SiteToaster() {
         unstyled: true,
         classNames: {
           toast:
-            "mono flex w-full items-center gap-2 border border-(--card-border) bg-(--bg) px-4 py-3 text-xs leading-relaxed text-(--fg) shadow-sm",
+            "flex w-full items-center gap-2 border border-(--rule) bg-(--paper) px-4 py-3 text-sm leading-relaxed text-(--ink) shadow-sm",
         },
       }}
     />

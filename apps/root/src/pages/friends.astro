@@ -1,13 +1,11 @@
 ---
-import Layout from "@/components/Layout.astro";
-import Header from "@/components/Header.astro";
-import PageContent from "@/components/PageContent.astro";
-import BentoGrid from "@/components/BentoGrid.astro";
-import BentoCell from "@/components/BentoCell.astro";
-import SiteFooter from "@/components/SiteFooter.astro";
-import CopySnippet from "@/components/CopySnippet";
+import { ArrowDown, ArrowUpRight } from "@lucide/astro";
 import { SITE_AUTHOR } from "@zrr-website/site-meta";
+import Websites from "@/assets/websites.svg";
+import Layout from "@/components/Layout.astro";
+import CopySnippet from "@/components/CopySnippet";
 import { friends } from "@/friends";
+import "@/styles/sections.css";
 
 const githubEdit =
   "https://github.com/zrr1999/zrr.dev/edit/main/apps/root/src/friends.ts";
@@ -15,10 +13,9 @@ const githubEdit =
 const mySite = JSON.stringify(
   {
     name: SITE_AUTHOR,
-    url: "https://zrr.dev",
+    url: Astro.site!.origin,
     desc: `${SITE_AUTHOR}的个人主页`,
-    avatar:
-      "https://raw.githubusercontent.com/zrr1999/hosting/main/images/profile/personal/avatar.png",
+    avatar: new URL("/avatar.png", Astro.site).href,
   },
   null,
   2
@@ -29,125 +26,155 @@ const yourSite = JSON.stringify(
   null,
   2
 );
-
-const steps: {
-  title: string;
-  detail: string;
-  code?: string;
-  link?: { href: string; text: string };
-}[] = [
-  {
-    title: "先友后链",
-    detail:
-      "在你的站点添加本站链接。下面是本站信息，字段可按需取用；提交到本站时只要 name 与 url。",
-    code: mySite,
-  },
-  {
-    title: "提交到 GitHub",
-    detail:
-      "在友链列表里追加你的站点。打开 GitHub 上的编辑页即可，对应文件是 apps/root/src/friends.ts。",
-    code: yourSite,
-    link: {
-      href: githubEdit,
-      text: "在 GitHub 上提交站点",
-    },
-  },
-  {
-    title: "等待合入",
-    detail:
-      "PR 合入后会自动部署，首页与本页同时更新。没有 GitHub 账号需要先注册并 fork；若 PR 未合入，可以发邮件到 me@zrr.dev 说明。",
-  },
-];
-
-const criteria = ["内容以原创为主，转载内容尽可能少", "站点使用 HTTPS"];
-const heading = "友链";
 ---
 
 <Layout
   title={`友链 — ${SITE_AUTHOR}`}
   description="朋友们的站点，以及互换友链的方式与标准。"
-  serifText={heading}
 >
-  <Header />
+  <div class="page-intro">
+    <div>
+      <h1>
+        <span class="key">朋友们</span>的站点
+      </h1>
+      <p>
+        想把你的站点也放在这里？先在你那边加上本站的链接，再通过 GitHub
+        提交你的网址。
+      </p>
+      <a class="action" href="#exchange">
+        互换友链
+        <ArrowDown class="icon" aria-hidden="true" />
+      </a>
+    </div>
+    <Websites class="scene" />
+  </div>
 
-  <PageContent>
-    <BentoGrid>
-      <BentoCell
-        tone="tint"
-        span="col-span-1 md:col-span-6 lg:col-span-12"
-        delay={0}
-      >
-        <h1 class="bento-title">{heading}</h1>
-        <p class="bento-lede bento-muted mt-4 max-w-2xl">
-          朋友们的站点。想出现在名单里，先在你那边放上本站，再通过 GitHub 提交。
-        </p>
-        <a href="#exchange" class="text-link mt-4 font-medium">
-          互换方式
+  <ul class="friends" aria-label="友链">
+    {friends.map(friend => (
+      <li>
+        <a href={friend.url}>
+          <strong>{friend.name}</strong>
+          <span>{new URL(friend.url).host}</span>
+          <ArrowUpRight class="icon" aria-hidden="true" />
         </a>
-      </BentoCell>
+      </li>
+    ))}
+  </ul>
 
-      {friends.map((friend, index) => (
-        <BentoCell
-          href={friend.url}
-          tone="plain"
-          span="col-span-1 md:col-span-2 lg:col-span-4"
-          delay={1 + index}
-        >
-          <h2 class="bento-heading">{friend.name}</h2>
-          <p class="mono bento-muted mt-2 text-xs break-all">
-            {new URL(friend.url).host}
-          </p>
-          <p
-            class="bento-muted mt-auto pt-6 text-right text-lg"
-            aria-hidden="true"
-          >
-            ↗
-          </p>
-        </BentoCell>
-      ))}
-
-      <BentoCell
-        id="exchange"
-        tone="tint"
-        label="互换"
-        span="col-span-1 md:col-span-6 lg:col-span-12"
-        delay={4}
-      >
-        <p class="max-w-2xl text-sm leading-relaxed text-(--muted)">
-          先友后链：你的站点放上本站之后，再把你的站点提交过来。
-        </p>
-        <ul class="mt-3 max-w-2xl list-disc space-y-1 pl-5 text-sm leading-relaxed text-(--muted)">
-          {criteria.map(item => (
-            <li>{item}</li>
-          ))}
-        </ul>
-        <div class="mt-4">
-          {steps.map(step => (
-            <div class="border-t border-(--card-border) py-5 first:border-t-0 first:pt-0 last:pb-0">
-              <h3 class="text-[15px] font-medium">{step.title}</h3>
-              <p class="mt-1 max-w-2xl text-sm leading-relaxed text-(--muted)">
-                {step.detail}
-              </p>
-              {step.code && (
-                <div class="relative mt-3 max-w-2xl">
-                  <div class="absolute top-2.5 right-3">
-                    <CopySnippet client:load text={step.code} />
-                  </div>
-                  <pre class="code-sample mono pr-14">
-{step.code}</pre>
-                </div>
-              )}
-              {step.link && (
-                <a href={step.link.href} class="text-link mt-2 text-sm">
-                  {step.link.text} ↗
-                </a>
-              )}
-            </div>
-          ))}
+  <section id="exchange" class="chapter" aria-labelledby="exchange-title">
+    <h2 class="section-title" id="exchange-title">
+      互换友链
+    </h2>
+    <p>希望你的站点以原创内容为主，尽量少转载，并且使用 HTTPS。</p>
+    <ol>
+      <li class="entry">
+        <h3>先加上本站</h3>
+        <div>
+          <p>下面是我的站点信息，按需取用。</p>
+          <div class="snippet">
+            <CopySnippet client:load text={mySite} label="复制本站信息" />
+            <pre><code>{mySite}</code></pre>
+          </div>
         </div>
-      </BentoCell>
-    </BentoGrid>
-
-    <SiteFooter showHome />
-  </PageContent>
+      </li>
+      <li class="entry">
+        <h3>提交你的站点</h3>
+        <div>
+          <p>
+            在 GitHub 上编辑 <code>apps/root/src/friends.ts</code>
+            ，把你的站点加到列表末尾。只需要填写名称和网址。
+          </p>
+          <div class="snippet">
+            <CopySnippet client:load text={yourSite} label="复制友链示例" />
+            <pre><code>{yourSite}</code></pre>
+          </div>
+          <a class="action" href={githubEdit}>
+            在 GitHub 上提交站点
+            <ArrowUpRight class="icon" aria-hidden="true" />
+          </a>
+        </div>
+      </li>
+      <li class="entry">
+        <h3>等待合入</h3>
+        <p>
+          PR 合入后，这一页会自动更新。没有 GitHub 账号，可以先注册并 fork
+          仓库。如果 PR 迟迟没有合入，欢迎写信到{" "}
+          <a href="mailto:me@zrr.dev">me@zrr.dev</a>。
+        </p>
+      </li>
+    </ol>
+  </section>
 </Layout>
+
+<style>
+  .friends li {
+    border-top: 1px solid var(--rule);
+  }
+  .friends a {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 2.6cqw;
+    padding-block: clamp(22px, 2.5cqw, 32px);
+    font-size: clamp(23px, 2.9cqw, 35px);
+    line-height: 1.32;
+  }
+  .friends strong {
+    font-weight: 730;
+    letter-spacing: -0.03em;
+  }
+  .friends span {
+    font-size: clamp(15px, 1.6cqw, 19px);
+    color: var(--soft);
+  }
+  .friends :global(svg) {
+    font-size: 0.8em;
+    color: var(--blue);
+  }
+  .friends a:hover :global(svg) {
+    transform: translate(2px, -1px);
+  }
+  .snippet {
+    position: relative;
+    margin-top: 0.9em;
+    background: color-mix(in srgb, var(--blue) 5%, var(--paper));
+    border: 1px solid var(--rule);
+  }
+  .snippet :global(.copy-snippet) {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+    padding-inline: 0.8em;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 550;
+    color: var(--blue);
+  }
+  .snippet :global(.copy-snippet:hover) {
+    text-decoration: underline;
+  }
+  pre {
+    padding: 1em 1.25em;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--ink);
+    font-size: clamp(13px, 1.35cqw, 16px);
+    line-height: 1.7;
+  }
+  .action {
+    margin-top: 0.55em;
+  }
+  @media (max-width: 540px) {
+    .friends a {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 5px 12px;
+      padding-block: 17px;
+    }
+    .friends span {
+      grid-column: 1;
+    }
+    .friends :global(svg) {
+      grid-area: 1 / 2 / 3;
+    }
+  }
+</style>
