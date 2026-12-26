@@ -16,7 +16,10 @@ const {
   description = `${SITE_AUTHOR}的个人网站主页，包含博客、幻灯片等内容`,
   serifText,
 } = Astro.props;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://zrr.dev");
+const canonicalUrl = new URL(
+  Astro.url.pathname,
+  Astro.site ?? "https://zrr.dev"
+);
 ---
 
 <!doctype html>
@@ -27,8 +30,16 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://zrr.dev"
     <meta name="description" content={description} />
     <meta name="author" content={SITE_AUTHOR} />
     <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="theme-color"
+      content="#f6f7fb"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0b1220"
+      media="(prefers-color-scheme: dark)"
+    />
     <meta name="color-scheme" content="light dark" />
     <meta name="generator" content={Astro.generator} />
     <meta property="og:title" content={title} />

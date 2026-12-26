@@ -57,9 +57,7 @@ const decks = slugs
 <Layout>
   <div class="flex min-h-svh flex-col bg-background text-foreground">
     <header class="border-b border-border">
-      <div
-        class="mx-auto flex max-w-4xl items-baseline justify-between px-5 py-4"
-      >
+      <div class="mx-auto flex max-w-4xl items-baseline justify-between px-5 py-4">
         <a
           href="https://zrr.dev"
           class="mono text-sm font-semibold tracking-tight"
@@ -68,21 +66,23 @@ const decks = slugs
           zrr<span class="text-foreground/50">.dev</span>
         </a>
         <nav class="mono flex gap-6 text-xs text-foreground/60">
-          <a
-            href="https://zrr.dev"
-            class="nav-link"
-            rel="noopener noreferrer">主站</a
-          >
+          <a href="https://zrr.dev" class="nav-link" rel="noopener noreferrer">
+            主站
+          </a>
           <a
             href="https://blog.zrr.dev"
             class="nav-link"
-            rel="noopener noreferrer">博客</a
+            rel="noopener noreferrer"
           >
+            博客
+          </a>
           <a
             href="https://github.com/zrr1999"
             class="nav-link"
-            rel="noopener noreferrer">GitHub</a
+            rel="noopener noreferrer"
           >
+            GitHub
+          </a>
         </nav>
       </div>
     </header>
@@ -96,58 +96,58 @@ const decks = slugs
       </p>
 
       <div class="mt-10">
-        {
-          decks.map(deck => (
-            <a
-              href={`/slides/${deck.slug}/index.html`}
-              class="group grid gap-5 border-t border-border py-8 last:border-b md:grid-cols-[280px_1fr] md:items-center"
-            >
-              {deck.cover ? (
-                <img
-                  src={deck.cover}
-                  alt={`${deck.meta.title} 封面`}
-                  width="960"
-                  height="540"
-                  loading="lazy"
-                  decoding="async"
-                  class="aspect-video w-full rounded-lg border border-border object-cover"
-                />
-              ) : (
-                <div class="display-font flex aspect-video w-full items-center justify-center rounded-lg border border-border bg-muted text-3xl font-bold text-foreground/40">
-                  {deck.meta.title.slice(0, 1)}
-                </div>
-              )}
-              <div>
-                <p class="mono text-xs text-foreground/50">
-                  {deck.meta.date}
-                  {deck.meta.event && ` · ${deck.meta.event}`}
-                </p>
-                <h2 class="mt-2 text-2xl font-semibold tracking-tight transition-colors group-hover:text-accent">
-                  {deck.meta.title}
-                  <span aria-hidden="true" class="deck-arrow">→</span>
-                </h2>
-                {deck.meta.description && (
-                  <p class="mt-2 text-sm leading-relaxed text-foreground/60">
-                    {deck.meta.description}
-                  </p>
-                )}
+        {decks.map(deck => (
+          <a
+            href={`/slides/${deck.slug}/index.html`}
+            class="group grid gap-5 border-t border-border py-8 last:border-b md:grid-cols-[280px_1fr] md:items-center"
+          >
+            {deck.cover ? (
+              <img
+                src={deck.cover}
+                alt={`${deck.meta.title} 封面`}
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+                class="aspect-video w-full rounded-lg border border-border object-cover"
+              />
+            ) : (
+              <div class="display-font flex aspect-video w-full items-center justify-center rounded-lg border border-border bg-muted text-3xl font-bold text-foreground/40">
+                {deck.meta.title.slice(0, 1)}
               </div>
-            </a>
-          ))
-        }
+            )}
+            <div>
+              <p class="mono text-xs text-foreground/50">
+                {deck.meta.date}
+                {deck.meta.event && ` · ${deck.meta.event}`}
+              </p>
+              <h2 class="mt-2 text-2xl font-semibold tracking-tight transition-colors group-hover:text-accent">
+                {deck.meta.title}
+                <span aria-hidden="true" class="deck-arrow">
+                  →
+                </span>
+              </h2>
+              {deck.meta.description && (
+                <p class="mt-2 text-sm leading-relaxed text-foreground/60">
+                  {deck.meta.description}
+                </p>
+              )}
+            </div>
+          </a>
+        ))}
       </div>
     </main>
 
     <footer class="w-full max-w-none border-t border-border px-0">
-      <div
-        class="mono mx-auto flex max-w-4xl items-baseline justify-between px-5 py-5 text-xs text-foreground/50"
-      >
+      <div class="mono mx-auto flex max-w-4xl items-baseline justify-between px-5 py-5 text-xs text-foreground/50">
         <span>{copyrightText()}</span>
         <a
           href="https://zrr.dev"
           class="transition-colors hover:text-foreground"
-          rel="noopener noreferrer">zrr.dev</a
+          rel="noopener noreferrer"
         >
+          zrr.dev
+        </a>
       </div>
     </footer>
   </div>
@@ -155,20 +155,12 @@ const decks = slugs
 
 <style>
   .mono {
-    font-family:
-      "IBM Plex Mono",
-      "Noto Sans SC",
-      ui-monospace,
-      monospace;
+    font-family: "IBM Plex Mono", "Noto Sans SC", ui-monospace, monospace;
   }
 
   .display-font {
     font-family:
-      "Space Grotesk",
-      "Noto Sans SC",
-      ui-sans-serif,
-      system-ui,
-      sans-serif;
+      "Space Grotesk", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
   }
 
   .nav-link {

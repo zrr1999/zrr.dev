@@ -39,7 +39,9 @@ const { page, tagName } = Astro.props;
     pageDesc={`带「${tagName}」标签的文章。`}
   >
     <ul>
-      {page.data.map(data => <Card {...data} />)}
+      {page.data.map(data => (
+        <Card {...data} />
+      ))}
     </ul>
   </Main>
 

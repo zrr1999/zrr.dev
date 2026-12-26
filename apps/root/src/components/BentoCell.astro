@@ -10,14 +10,7 @@ export interface Props {
   delay?: number;
 }
 
-const {
-  href,
-  label,
-  tone = "plain",
-  span = "",
-  id,
-  delay = 0,
-} = Astro.props;
+const { href, label, tone = "plain", span = "", id, delay = 0 } = Astro.props;
 
 function toneClass(value: Tone): string {
   switch (value) {
@@ -38,16 +31,14 @@ const classes = ["bento-cell", toneClass(tone), span];
 const style = `--bento-i: ${delay}`;
 ---
 
-{
-  href ? (
-    <a href={href} id={id} class:list={classes} style={style}>
-      {label && <p class="bento-label">{label}</p>}
-      <slot />
-    </a>
-  ) : (
-    <div id={id} class:list={classes} style={style}>
-      {label && <p class="bento-label">{label}</p>}
-      <slot />
-    </div>
-  )
-}
+{href ? (
+  <a href={href} id={id} class:list={classes} style={style}>
+    {label && <p class="bento-label">{label}</p>}
+    <slot />
+  </a>
+) : (
+  <div id={id} class:list={classes} style={style}>
+    {label && <p class="bento-label">{label}</p>}
+    <slot />
+  </div>
+)}

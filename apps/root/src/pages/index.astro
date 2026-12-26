@@ -73,23 +73,19 @@ const sporeSample = spore.sample ?? "";
 
           <div class="md:max-w-xs md:flex-1 lg:max-w-none lg:flex-none">
             <p class="bento-label">{currentRole.org}</p>
-            <p class="bento-heading">
-              {currentRole.group}
-            </p>
+            <p class="bento-heading">{currentRole.group}</p>
             <p class="bento-muted mt-1 text-sm">{currentRole.detail}</p>
             <p class="mt-4 text-sm">{currentRole.community}</p>
             <p class="mt-6 text-sm font-medium">{school}</p>
-            {
-              education.map(item => (
-                <p class="mt-2 flex items-baseline justify-between gap-3 text-sm">
-                  <span>
-                    <span class="mr-2 text-(--accent)">{item.degree}</span>
-                    {item.major}
-                  </span>
-                  <span class="mono text-xs text-(--subtle)">{item.years}</span>
-                </p>
-              ))
-            }
+            {education.map(item => (
+              <p class="mt-2 flex items-baseline justify-between gap-3 text-sm">
+                <span>
+                  <span class="mr-2 text-(--accent)">{item.degree}</span>
+                  {item.major}
+                </span>
+                <span class="mono text-xs text-(--subtle)">{item.years}</span>
+              </p>
+            ))}
           </div>
         </div>
       </BentoCell>
@@ -103,8 +99,7 @@ const sporeSample = spore.sample ?? "";
       >
         <div class="flex h-full flex-col gap-5">
           <div class="grid gap-5 md:grid-cols-3 md:gap-6">
-          {
-            researchDirections.map(direction => (
+            {researchDirections.map(direction => (
               <div>
                 <p class="bento-heading">{direction.title}</p>
                 <p class="bento-muted mt-1 text-sm leading-relaxed">
@@ -113,8 +108,7 @@ const sporeSample = spore.sample ?? "";
                     : direction.question}
                 </p>
               </div>
-            ))
-          }
+            ))}
           </div>
           <p class="mt-auto pt-2 text-sm font-medium">了解研究方向 →</p>
         </div>
@@ -126,23 +120,21 @@ const sporeSample = spore.sample ?? "";
         delay={2}
       >
         <div class="flex h-full flex-col justify-between gap-4 md:grid md:grid-cols-3 md:gap-6">
-          {
-            sites.map(site => (
-              <a href={site.href} class="group min-w-0">
-                <p class="flex flex-wrap items-baseline gap-x-3">
-                  <span class="bento-heading group-hover:text-(--accent)">
-                    {site.name}
-                  </span>
-                  <span class="mono text-xs break-all text-(--subtle)">
-                    {site.domain}
-                  </span>
-                </p>
-                <p class="bento-muted mt-1 text-sm leading-relaxed text-pretty">
-                  {site.description}
-                </p>
-              </a>
-            ))
-          }
+          {sites.map(site => (
+            <a href={site.href} class="group min-w-0">
+              <p class="flex flex-wrap items-baseline gap-x-3">
+                <span class="bento-heading group-hover:text-(--accent)">
+                  {site.name}
+                </span>
+                <span class="mono text-xs break-all text-(--subtle)">
+                  {site.domain}
+                </span>
+              </p>
+              <p class="bento-muted mt-1 text-sm leading-relaxed text-pretty">
+                {site.description}
+              </p>
+            </a>
+          ))}
         </div>
       </BentoCell>
 
@@ -153,16 +145,14 @@ const sporeSample = spore.sample ?? "";
         span="bento-order-project col-span-1 md:col-span-6 lg:col-span-8 lg:row-span-2"
         delay={4}
       >
-        <p class="bento-label">
-          {researchDirection(spore.direction).title}
-        </p>
-        <h2 class="bento-title">
-          {spore.name}
-        </h2>
+        <p class="bento-label">{researchDirection(spore.direction).title}</p>
+        <h2 class="bento-title">{spore.name}</h2>
         <p class="bento-muted mt-3 max-w-2xl text-sm leading-relaxed">
           {spore.description}
         </p>
-        <pre class="code-sample mono mt-5 lg:grid lg:flex-1 lg:content-center">{sporeSample}</pre>
+        <pre class="code-sample mono mt-5 lg:grid lg:flex-1 lg:content-center">{
+          sporeSample
+        }</pre>
         <p class="mono bento-muted mt-auto flex items-baseline justify-between gap-3 pt-5 text-xs">
           <span>{spore.tags.join(" / ")}</span>
           <span aria-hidden="true">↗</span>
@@ -175,12 +165,8 @@ const sporeSample = spore.sample ?? "";
         span="bento-order-project col-span-1 md:col-span-3 lg:col-span-4"
         delay={5}
       >
-        <p class="bento-label">
-          {researchDirection(spark.direction).title}
-        </p>
-        <h2 class="bento-title">
-          {spark.name}
-        </h2>
+        <p class="bento-label">{researchDirection(spark.direction).title}</p>
+        <h2 class="bento-title">{spark.name}</h2>
         <p class="bento-muted mt-3 text-sm leading-relaxed">
           {spark.description}
         </p>
@@ -196,12 +182,8 @@ const sporeSample = spore.sample ?? "";
         span="bento-order-project col-span-1 md:col-span-3 lg:col-span-4"
         delay={6}
       >
-        <p class="bento-label">
-          {researchDirection(volvox.direction).title}
-        </p>
-        <h2 class="bento-title">
-          {volvox.name}
-        </h2>
+        <p class="bento-label">{researchDirection(volvox.direction).title}</p>
+        <h2 class="bento-title">{volvox.name}</h2>
         <p class="bento-muted mt-3 text-sm leading-relaxed">
           {volvox.description}
         </p>
@@ -218,39 +200,37 @@ const sporeSample = spore.sample ?? "";
         span="bento-order-writing col-span-1 md:col-span-6 lg:col-span-8"
         delay={7}
       >
-        {
-          posts.length > 0 ? (
-            <div class="flex flex-1 flex-col">
-              {posts.map(post => (
-                <a
-                  href={post.href}
-                  class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 border-t border-(--card-border) py-3 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-[7.5rem_minmax(0,1fr)_auto] md:gap-4"
-                >
-                  {post.date ? (
-                    <time
-                      datetime={post.date}
-                      class="mono col-span-2 text-xs text-(--subtle) md:col-span-1"
-                    >
-                      {post.date}
-                    </time>
-                  ) : (
-                    <span class="hidden md:block" aria-hidden="true" />
-                  )}
-                  <span class="text-[15px] leading-relaxed font-medium">
-                    {post.title}
-                  </span>
-                  <span class="text-(--subtle)" aria-hidden="true">
-                    ↗
-                  </span>
-                </a>
-              ))}
-            </div>
-          ) : (
-            <p class="bento-muted text-sm leading-relaxed">
-              这里记录编程语言、AI 系统与工程实践。
-            </p>
-          )
-        }
+        {posts.length > 0 ? (
+          <div class="flex flex-1 flex-col">
+            {posts.map(post => (
+              <a
+                href={post.href}
+                class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 border-t border-(--card-border) py-3 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-[7.5rem_minmax(0,1fr)_auto] md:gap-4"
+              >
+                {post.date ? (
+                  <time
+                    datetime={post.date}
+                    class="mono col-span-2 text-xs text-(--subtle) md:col-span-1"
+                  >
+                    {post.date}
+                  </time>
+                ) : (
+                  <span class="hidden md:block" aria-hidden="true" />
+                )}
+                <span class="text-[15px] leading-relaxed font-medium">
+                  {post.title}
+                </span>
+                <span class="text-(--subtle)" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="bento-muted text-sm leading-relaxed">
+            这里记录编程语言、AI 系统与工程实践。
+          </p>
+        )}
         <a
           href="https://blog.zrr.dev"
           class="text-link mono mt-4 self-start text-xs text-(--muted)"
@@ -266,13 +246,11 @@ const sporeSample = spore.sample ?? "";
         delay={8}
       >
         <div class="flex flex-1 flex-col gap-3">
-          {
-            friends.map(friend => (
-              <a href={friend.url} class="text-link min-h-0 py-1 text-(--fg)">
-                {friend.name}
-              </a>
-            ))
-          }
+          {friends.map(friend => (
+            <a href={friend.url} class="text-link min-h-0 py-1 text-(--fg)">
+              {friend.name}
+            </a>
+          ))}
         </div>
         <a
           href="/friends#exchange"

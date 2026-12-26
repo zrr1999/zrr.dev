@@ -22,7 +22,9 @@ const { page } = Astro.props;
   <Header />
   <Main pageTitle="文章" pageDesc="已经发布的所有文章。">
     <ul>
-      {page.data.map(data => <Card {...data} />)}
+      {page.data.map(data => (
+        <Card {...data} />
+      ))}
     </ul>
   </Main>
 

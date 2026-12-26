@@ -111,52 +111,50 @@ const nextPost =
     </h1>
     <div class="flex items-center gap-4">
       <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" class="my-2" />
-      <span class="text-sm text-foreground/60" data-pagefind-ignore
-        >约 {readingMinutes} 分钟</span
-      >
+      <span class="text-sm text-foreground/60" data-pagefind-ignore>
+        约 {readingMinutes} 分钟
+      </span>
       <EditPost class="max-sm:hidden" {hideEditPost} {post} />
     </div>
     <article id="article" class="mx-auto prose mt-8 max-w-3xl">
       <Content />
     </article>
 
-    {
-      toc.length >= 3 && (
-        <nav
-          id="toc"
-          aria-label="目录"
-          data-pagefind-ignore
-          class="fixed top-28 left-[calc(50%+26rem)] hidden max-h-[65vh] w-56 overflow-x-hidden overflow-y-auto border-l-2 border-border pl-4 text-sm min-[1440px]:block"
-        >
-          <p class="mb-2 font-medium text-foreground/70">目录</p>
-          <ul class="space-y-1.5">
-            {toc.map(h => (
-              <li class={h.depth === 3 ? "pl-4" : ""}>
-                <a
-                  href={`#${h.slug}`}
-                  data-toc={h.slug}
-                  class="block break-words leading-snug text-foreground/55 transition-colors hover:text-accent"
-                >
-                  {h.text}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )
-    }
+    {toc.length >= 3 && (
+      <nav
+        id="toc"
+        aria-label="目录"
+        data-pagefind-ignore
+        class="fixed top-28 left-[calc(50%+26rem)] hidden max-h-[65vh] w-56 overflow-x-hidden overflow-y-auto border-l-2 border-border pl-4 text-sm min-[1440px]:block"
+      >
+        <p class="mb-2 font-medium text-foreground/70">目录</p>
+        <ul class="space-y-1.5">
+          {toc.map(h => (
+            <li class={h.depth === 3 ? "pl-4" : ""}>
+              <a
+                href={`#${h.slug}`}
+                data-toc={h.slug}
+                class="block break-words leading-snug text-foreground/55 transition-colors hover:text-accent"
+              >
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
 
     <hr class="my-8 border-dashed" />
 
     <EditPost class="sm:hidden" {hideEditPost} {post} />
 
     <ul class="mt-4 mb-8 sm:my-8">
-      {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} />)}
+      {tags.map(tag => (
+        <Tag tag={slugifyStr(tag)} tagName={tag} />
+      ))}
     </ul>
 
-    <div
-      class="flex flex-col items-center justify-between gap-6 sm:flex-row sm:items-end sm:gap-4"
-    >
+    <div class="flex flex-col items-center justify-between gap-6 sm:flex-row sm:items-end sm:gap-4">
       <ShareLinks />
 
       <button
@@ -172,34 +170,27 @@ const nextPost =
 
     <!-- Previous/Next Post Buttons -->
     <div data-pagefind-ignore class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-      {
-        prevPost && (
-          <a
-            href={prevPost.href}
-            class="flex w-full gap-1 hover:opacity-75"
-          >
-            <IconChevronLeft class="inline-block flex-none" />
-            <div>
-              <span>上一篇</span>
-              <div class="text-sm text-accent/85">{prevPost.title}</div>
-            </div>
-          </a>
-        )
-      }
-      {
-        nextPost && (
-          <a
-            href={nextPost.href}
-            class="flex w-full justify-end gap-1 text-right hover:opacity-75 sm:col-start-2"
-          >
-            <div>
-              <span>下一篇</span>
-              <div class="text-sm text-accent/85">{nextPost.title}</div>
-            </div>
-            <IconChevronRight class="inline-block flex-none" />
-          </a>
-        )
-      }
+      {prevPost && (
+        <a href={prevPost.href} class="flex w-full gap-1 hover:opacity-75">
+          <IconChevronLeft class="inline-block flex-none" />
+          <div>
+            <span>上一篇</span>
+            <div class="text-sm text-accent/85">{prevPost.title}</div>
+          </div>
+        </a>
+      )}
+      {nextPost && (
+        <a
+          href={nextPost.href}
+          class="flex w-full justify-end gap-1 text-right hover:opacity-75 sm:col-start-2"
+        >
+          <div>
+            <span>下一篇</span>
+            <div class="text-sm text-accent/85">{nextPost.title}</div>
+          </div>
+          <IconChevronRight class="inline-block flex-none" />
+        </a>
+      )}
     </div>
     <Giscus />
   </main>
