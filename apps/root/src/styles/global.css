@@ -138,10 +138,13 @@ nav {
   font-weight: 515;
 }
 #site-mark {
-  width: 1.82em;
-  height: 1.82em;
+  width: 1.5em;
+  height: 1.5em;
   object-fit: contain;
   flex: none;
+}
+[data-night] :is(#site-mark, .portrait img) {
+  filter: contrast(0.53) brightness(1.6);
 }
 nav a {
   display: inline-flex;

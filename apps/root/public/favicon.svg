@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#113ef2">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      svg { fill: #739bff; }
+      .top { fill: #b2d6ff; }
+      .side { fill: #6885ee; }
+    }
+  </style>
+  <path d="M32 4 60 20v28l-12 7V27l-16-9-16 9v28L4 48V20Z"/>
+  <path d="m32 32 12 7v14l-12 7-12-7V39Z"/>
+  <path class="top" fill="#608cff" d="m32 32 12 7-12 7-12-7Z"/>
+  <path class="side" fill="#0b2ca8" d="m32 46 12-7v14l-12 7Z"/>
+</svg>
