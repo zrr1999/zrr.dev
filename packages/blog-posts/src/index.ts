@@ -67,9 +67,9 @@ function slugifySegment(segment: string): string {
 }
 
 /**
- * Blog post URL path. `_topic/` directories are author-side grouping and stay
- * out of the URL. `includeBase` false still keeps the leading slash, matching
- * the blog's existing `getPath`.
+ * Canonical post URL path. `_topic/` directories are author-side grouping and stay
+ * out of the URL. Without the base, return the route parameter used by
+ * both the article page and its index.png endpoint.
  */
 export function postPath(
   id: string,
@@ -89,15 +89,9 @@ export function postPath(
     .slice(0, -1)
     .map(slugifySegment);
 
-  const basePath = includeBase ? "/posts" : "";
-  const blogId = id.split("/");
-  const slug = blogId.length > 0 ? blogId.slice(-1) : blogId;
-
-  if (pathSegments.length < 1) {
-    return [basePath, slug].join("/");
-  }
-
-  return [basePath, ...pathSegments, slug].join("/");
+  const slug = id.split("/").at(-1);
+  const route = [...pathSegments, slug].join("/");
+  return includeBase ? `/posts/${route}/` : `/${route}`;
 }
 
 export function selectRecentPosts(

@@ -39,6 +39,7 @@ const markdownProcessor = unified({
 
 export default defineConfig({
   prefetch: true,
+  trailingSlash: "always",
   site: SITE.website,
   i18n: {
     locales: ["en", "zh-cn"],

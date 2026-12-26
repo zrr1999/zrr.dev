@@ -78,12 +78,12 @@ const isActive = (path: string) => {
           ]}
         >
           <li class="col-span-2">
-            <a href="/posts" class:list={{ "active-nav": isActive("/posts") }}>
+            <a href="/posts/" class:list={{ "active-nav": isActive("/posts") }}>
               文章
             </a>
           </li>
           <li class="col-span-2">
-            <a href="/tags" class:list={{ "active-nav": isActive("/tags") }}>
+            <a href="/tags/" class:list={{ "active-nav": isActive("/tags") }}>
               标签
             </a>
           </li>
@@ -93,14 +93,14 @@ const isActive = (path: string) => {
             </a>
           </li>
           <li class="col-span-2">
-            <a href="https://zrr.dev/about" rel="noopener noreferrer">
+            <a href="https://zrr.dev/about/" rel="noopener noreferrer">
               关于<span aria-hidden="true"> ↗</span>
             </a>
           </li>
           {SITE.showArchives && (
             <li class="col-span-2">
               <LinkButton
-                href="/archives"
+                href="/archives/"
                 class:list={[
                   "focus-outline flex justify-center p-3 sm:p-1",
                   {
@@ -117,7 +117,7 @@ const isActive = (path: string) => {
           )}
           <li class="col-span-1 flex items-center justify-center">
             <LinkButton
-              href="/search"
+              href="/search/"
               class:list={[
                 "focus-outline flex p-3 sm:p-1",
                 { "[&>svg]:stroke-accent": isActive("/search") },
