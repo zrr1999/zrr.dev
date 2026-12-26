@@ -1,266 +1,44 @@
 ---
-import Layout from "@/components/Layout.astro";
-import Header from "@/components/Header.astro";
-import PageContent from "@/components/PageContent.astro";
-import BentoGrid from "@/components/BentoGrid.astro";
-import BentoCell from "@/components/BentoCell.astro";
-import SiteFooter from "@/components/SiteFooter.astro";
+import { ArrowUpRight } from "@lucide/astro";
+import { BLOG_ORIGIN } from "@zrr-website/blog-posts";
 import { SITE_AUTHOR } from "@zrr-website/site-meta";
-import { friends } from "@/friends";
-import {
-  vision,
-  currentRole,
-  school,
-  education,
-  researchDirections,
-  researchDirection,
-} from "@/profile";
-import { spore, spark, volvox } from "@/projects";
+import Layout from "@/components/Layout.astro";
+import ProjectQuestions from "@/components/ProjectQuestions.astro";
 import { fetchRecentPosts } from "@/lib/recentPosts";
+import "@/styles/home.css";
 
-const avatarSrc =
-  "https://raw.githubusercontent.com/zrr1999/hosting/main/images/profile/personal/avatar.png";
-
-const sites = [
-  {
-    name: "博客",
-    domain: "blog.zrr.dev",
-    href: "https://blog.zrr.dev",
-    description: "学习笔记、技术文章和项目经验。",
-  },
-  {
-    name: "幻灯片",
-    domain: "slides.zrr.dev",
-    href: "https://slides.zrr.dev",
-    description: "技术演讲、课程分享，以及项目汇报的幻灯片合集。",
-  },
-  {
-    name: "GitHub",
-    domain: "github.com/zrr1999",
-    href: "https://github.com/zrr1999",
-    description: "开源项目、代码贡献和一些实验性质的仓库。",
-  },
-];
-
-const posts = await fetchRecentPosts();
-const sporeSample = spore.sample ?? "";
+const posts = await fetchRecentPosts(5);
 ---
 
-<Layout description={`${SITE_AUTHOR}的个人网站。${vision}`}>
-  <Header />
-
-  <PageContent>
-    <BentoGrid>
-      <BentoCell
-        tone="tint"
-        span="bento-order-profile col-span-1 md:col-span-6 lg:col-span-5 lg:row-span-2"
-        delay={0}
-      >
-        <div class="flex h-full flex-col gap-8 md:flex-row md:justify-between lg:flex-col">
-          <div class="flex items-center gap-4 md:flex-col md:items-start md:gap-0 lg:block">
-            <img
-              src={avatarSrc}
-              alt={`${SITE_AUTHOR}的头像`}
-              width="96"
-              height="96"
-              class="size-20 shrink-0 rounded-full border border-(--card-border) bg-[color-mix(in_srgb,var(--accent)_12%,var(--bg))] object-cover object-top md:size-24"
-            />
-            <div class="min-w-0 md:mt-5">
-              <h1 class="bento-name">{SITE_AUTHOR}</h1>
-              <p class="mono mt-1 text-sm text-(--muted)">zrr1999</p>
-            </div>
-          </div>
-
-          <div class="md:max-w-xs md:flex-1 lg:max-w-none lg:flex-none">
-            <p class="bento-label">{currentRole.org}</p>
-            <p class="bento-heading">{currentRole.group}</p>
-            <p class="bento-muted mt-1 text-sm">{currentRole.detail}</p>
-            <p class="mt-4 text-sm">{currentRole.community}</p>
-            <p class="mt-6 text-sm font-medium">{school}</p>
-            {education.map(item => (
-              <p class="mt-2 flex items-baseline justify-between gap-3 text-sm">
-                <span>
-                  <span class="mr-2 text-(--accent)">{item.degree}</span>
-                  {item.major}
-                </span>
-                <span class="mono text-xs text-(--subtle)">{item.years}</span>
-              </p>
-            ))}
-          </div>
-        </div>
-      </BentoCell>
-
-      <BentoCell
-        href="/about#research"
-        tone="accent"
-        label="研究方向"
-        span="bento-order-research col-span-1 md:col-span-6 lg:col-span-7"
-        delay={3}
-      >
-        <div class="flex h-full flex-col gap-5">
-          <div class="grid gap-5 md:grid-cols-3 md:gap-6">
-            {researchDirections.map(direction => (
-              <div>
-                <p class="bento-heading">{direction.title}</p>
-                <p class="bento-muted mt-1 text-sm leading-relaxed">
-                  {direction.id === "self-improvement"
-                    ? "开放方向"
-                    : direction.question}
-                </p>
-              </div>
-            ))}
-          </div>
-          <p class="mt-auto pt-2 text-sm font-medium">了解研究方向 →</p>
-        </div>
-      </BentoCell>
-
-      <BentoCell
-        tone="plain"
-        span="bento-order-sites col-span-1 md:col-span-6 lg:col-span-7"
-        delay={2}
-      >
-        <div class="flex h-full flex-col justify-between gap-4 md:grid md:grid-cols-3 md:gap-6">
-          {sites.map(site => (
-            <a href={site.href} class="group min-w-0">
-              <p class="flex flex-wrap items-baseline gap-x-3">
-                <span class="bento-heading group-hover:text-(--accent)">
-                  {site.name}
-                </span>
-                <span class="mono text-xs break-all text-(--subtle)">
-                  {site.domain}
-                </span>
-              </p>
-              <p class="bento-muted mt-1 text-sm leading-relaxed text-pretty">
-                {site.description}
-              </p>
+<Layout
+  title={`${SITE_AUTHOR} · zrr.dev`}
+  description="我在做一门编程语言，也在研究怎么管理机器、优化计算。这里有 Spore、Manifold、Volvox 和我的写作。"
+>
+  <ProjectQuestions />
+  <section id="writing" aria-labelledby="recent">
+    <div class="writing-head">
+      <h2 id="recent" class="section-title">
+        最近写作
+      </h2>
+      <a href={BLOG_ORIGIN} class="action">
+        全部文章
+        <ArrowUpRight class="icon" aria-hidden="true" />
+      </a>
+    </div>
+    {posts.length ? (
+      <ul>
+        {posts.map(post => (
+          <li>
+            <a class="post" href={post.href}>
+              <time datetime={post.date}>{post.date.replaceAll("-", ".")}</time>
+              <span>{post.title}</span>
+              <ArrowUpRight class="icon diagonal" aria-hidden="true" />
             </a>
-          ))}
-        </div>
-      </BentoCell>
-
-      <BentoCell
-        id="projects"
-        href={spore.href}
-        tone="tint"
-        span="bento-order-project col-span-1 md:col-span-6 lg:col-span-8 lg:row-span-2"
-        delay={4}
-      >
-        <p class="bento-label">{researchDirection(spore.direction).title}</p>
-        <h2 class="bento-title">{spore.name}</h2>
-        <p class="bento-muted mt-3 max-w-2xl text-sm leading-relaxed">
-          {spore.description}
-        </p>
-        <pre class="code-sample mono mt-5 lg:grid lg:flex-1 lg:content-center">{
-          sporeSample
-        }</pre>
-        <p class="mono bento-muted mt-auto flex items-baseline justify-between gap-3 pt-5 text-xs">
-          <span>{spore.tags.join(" / ")}</span>
-          <span aria-hidden="true">↗</span>
-        </p>
-      </BentoCell>
-
-      <BentoCell
-        href={spark.href}
-        tone="plain"
-        span="bento-order-project col-span-1 md:col-span-3 lg:col-span-4"
-        delay={5}
-      >
-        <p class="bento-label">{researchDirection(spark.direction).title}</p>
-        <h2 class="bento-title">{spark.name}</h2>
-        <p class="bento-muted mt-3 text-sm leading-relaxed">
-          {spark.description}
-        </p>
-        <p class="mono bento-muted mt-auto flex items-baseline justify-between gap-3 pt-5 text-xs">
-          <span>{spark.tags.join(" / ")}</span>
-          <span aria-hidden="true">↗</span>
-        </p>
-      </BentoCell>
-
-      <BentoCell
-        href={volvox.href}
-        tone="plain"
-        span="bento-order-project col-span-1 md:col-span-3 lg:col-span-4"
-        delay={6}
-      >
-        <p class="bento-label">{researchDirection(volvox.direction).title}</p>
-        <h2 class="bento-title">{volvox.name}</h2>
-        <p class="bento-muted mt-3 text-sm leading-relaxed">
-          {volvox.description}
-        </p>
-        <p class="mono bento-muted mt-auto flex items-baseline justify-between gap-3 pt-5 text-xs">
-          <span>{volvox.tags.join(" / ")}</span>
-          <span aria-hidden="true">↗</span>
-        </p>
-      </BentoCell>
-
-      <BentoCell
-        id="writing"
-        tone="tint"
-        label="最近文章"
-        span="bento-order-writing col-span-1 md:col-span-6 lg:col-span-8"
-        delay={7}
-      >
-        {posts.length > 0 ? (
-          <div class="flex flex-1 flex-col">
-            {posts.map(post => (
-              <a
-                href={post.href}
-                class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 border-t border-(--card-border) py-3 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-[7.5rem_minmax(0,1fr)_auto] md:gap-4"
-              >
-                {post.date ? (
-                  <time
-                    datetime={post.date}
-                    class="mono col-span-2 text-xs text-(--subtle) md:col-span-1"
-                  >
-                    {post.date}
-                  </time>
-                ) : (
-                  <span class="hidden md:block" aria-hidden="true" />
-                )}
-                <span class="text-[15px] leading-relaxed font-medium">
-                  {post.title}
-                </span>
-                <span class="text-(--subtle)" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
-            ))}
-          </div>
-        ) : (
-          <p class="bento-muted text-sm leading-relaxed">
-            这里记录编程语言、AI 系统与工程实践。
-          </p>
-        )}
-        <a
-          href="https://blog.zrr.dev"
-          class="text-link mono mt-4 self-start text-xs text-(--muted)"
-        >
-          所有文章 <span aria-hidden="true">↗</span>
-        </a>
-      </BentoCell>
-
-      <BentoCell
-        tone="plain"
-        label="友链"
-        span="bento-order-friends col-span-1 md:col-span-6 lg:col-span-4"
-        delay={8}
-      >
-        <div class="flex flex-1 flex-col gap-3">
-          {friends.map(friend => (
-            <a href={friend.url} class="text-link min-h-0 py-1 text-(--fg)">
-              {friend.name}
-            </a>
-          ))}
-        </div>
-        <a
-          href="/friends#exchange"
-          class="text-link mt-4 self-start text-sm text-(--muted)"
-        >
-          互换友链
-        </a>
-      </BentoCell>
-    </BentoGrid>
-
-    <SiteFooter />
-  </PageContent>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>这里记录编程语言、AI 系统与工程实践。</p>
+    )}
+  </section>
 </Layout>

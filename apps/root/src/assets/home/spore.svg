@@ -1,0 +1,78 @@
+<svg viewBox="0 0 480 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <g stroke-linejoin="round">
+    <use href="#glass" x="0" y="0"/>
+    <path class="lit" d="M22 144 232 254Q240 258 248 254L458 144" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="2.5" stroke="#1749ff"/>
+    <defs>
+      <path id="feeds" d="M240 62 112 142 240 210 390 132 390 112M240 62 324 114M329 134 383 106"/>
+      <g id="byte-pin" stroke="#344976" stroke-width="1.2">
+        <path d="M0 0v6m5-6v6m5-6v6m5-6v6"/>
+      </g>
+      <g id="pair">
+        <use href="#byte-pin" x="12" y="36"/>
+        <use href="#byte-pin" x="52" y="36"/>
+        <text x="20" y="26">E5</text>
+        <text x="60" y="26">AD</text>
+      </g>
+      <g id="last-byte">
+        <use href="#byte-pin" x="12" y="36"/>
+        <text x="20" y="26">A2</text>
+      </g>
+    </defs>
+    <use href="#feeds" fill="none" stroke="#5a79bb" stroke-width="6" opacity=".25" y="5"/>
+    <use href="#feeds" class="trace" stroke="#194bec" fill="none" stroke-width="3.5"/>
+    <g transform="translate(240 62)">
+      <use href="#chip" transform="scale(1.72 1.65)"/>
+      <ellipse rx="34" ry="22" fill="url(#enameled)" stroke="#051d7c" stroke-width="1.8"/>
+      <path d="M-28-9Q0-31 28-9" fill="none" stroke="#80b3ff" stroke-width="1.8"/>
+      <text text-anchor="middle" y="10" font-size="28" fill="#fff" font-weight="800">孢</text>
+    </g>
+    <g transform="translate(9 6) scale(.9)" stroke="#102753" stroke-width="1.7">
+      <path d="m85 144 121 63 21-11-122-63Z" fill="url(#shadow)" opacity=".58" stroke="none"/>
+      <path d="m85 100 20-10 120 62-20 11Z" fill="url(#polish)"/>
+      <path d="m205 163 20-11v35l-20 11Z" fill="url(#steel)"/>
+      <path d="m205 163 20-11v35l-20 11Z" fill="url(#shave)" opacity=".38"/>
+      <g transform="matrix(1 .52 0 1 85 100)">
+        <rect width="120" height="36" rx="2" fill="url(#polish)"/>
+        <path d="M2 3h116M2 33h116" stroke="#8dabed" stroke-width="1"/>
+        <path d="M40 7v22M80 7v22" stroke="#9eb4e2" stroke-width="1.1"/>
+      </g>
+    </g>
+    <g transform="translate(40 3) scale(.9)" stroke="#102753" stroke-width="1.7">
+      <path d="m275 206 124-64-17-10-127 64Z" fill="url(#shadow)" stroke="none"/>
+      <path d="m270 165-20-10 80-42 20 10Z" fill="url(#polish)"/>
+      <path d="m270 165-20-10v36l20 10Z" fill="url(#steel)"/>
+      <path d="m270 165-20-10v36l20 10Z" fill="url(#press)" opacity=".45"/>
+      <g transform="matrix(1 -.52 0 1 270 165)">
+        <rect width="80" height="36" rx="2" fill="url(#polish)"/>
+        <path d="M2 3h76M2 33h76" stroke="#8dabed" stroke-width="1"/>
+        <path d="M40 7v22" stroke="#9eb4e2" stroke-width="1.1"/>
+      </g>
+    </g>
+    <g fill="#10234c" font-size="22" font-weight="700" text-anchor="middle">
+      <g transform="translate(9 6) scale(.9) matrix(1 .52 0 1 85 100)">
+        <use href="#pair"/>
+        <use href="#last-byte" x="80"/>
+      </g>
+      <use href="#pair" transform="translate(40 3) scale(.9) matrix(1 -.52 0 1 270 165)"/>
+      <g transform="translate(48 -1) scale(.9)">
+        <g class="byte">
+          <g stroke="#0c2662" stroke-width="1.55">
+            <path d="m365 116-14-7 40-21 14 7Z" fill="#87b0ff"/>
+            <path d="m365 116-14-7v36l14 7Z" fill="#1232aa"/>
+            <path d="m365 116-14-7v36l14 7Z" fill="url(#press)" opacity=".6"/>
+            <rect width="40" height="36" rx="2" transform="matrix(1 -.52 0 1 365 116)" fill="url(#enameled)"/>
+          </g>
+          <use href="#last-byte" transform="matrix(1 -.52 0 1 365 116)" fill="white"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(0 4)">
+      <use href="#chip" transform="translate(240 207) scale(1.6 1.38)"/>
+      <path d="M221 208c5-12 12 9 18-3m6-2h13m-13 8h13" fill="none" stroke="#0d319b" stroke-width="3.4" stroke-linecap="round"/>
+      <g class="verified">
+        <circle cx="268" cy="218" r="12" stroke="#0b2674" stroke-width="1.5" fill="url(#enameled)"/>
+        <path d="m262 218 4 4 8-9" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </g>
+    </g>
+  </g>
+</svg>

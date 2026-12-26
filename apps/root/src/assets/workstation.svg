@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -52 480 340" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="keys" width="9.5" height="9" patternUnits="userSpaceOnUse">
+      <rect x="1" y="1" width="7.5" height="7.5" rx="1" fill="#4c699d"/>
+      <rect x="1" width="7.5" height="6.5" rx="1" fill="url(#polish)" stroke="#132654" stroke-width=".7"/>
+    </pattern>
+    <pattern id="scanline" width="2" height="2" patternUnits="userSpaceOnUse">
+      <path d="M0 .5H2" stroke="#84cfff" opacity=".23" stroke-width=".5"/>
+    </pattern>
+    <linearGradient id="phosphor" x2=".4" y2="1">
+      <stop stop-color="#123374"/>
+      <stop offset="1" stop-color="#081a42"/>
+    </linearGradient>
+  </defs>
+  <use href="#glass"/>
+  <g stroke-linejoin="round" stroke="#142953" stroke-width="1.55">
+    <path fill="url(#shadow)" stroke="none" d="m149 115 70-42 181 67-91 47-42-1Z"/>
+    <path fill="none" stroke-width="2.8" d="M149 152c-35-16-37-36-24-40q7-3 36 3M338 139c37 20-22 28-33 26-15-1-29 0-26 17"/>
+    <path d="m154 99 66-34 128 66v15l-66 34-128-66Z" fill="url(#metal)"/>
+    <path d="m154 99 128 66v15l-128-66Z" fill="url(#edgeL)"/>
+    <path d="M282 165v15l66-34v-15Z" fill="url(#press)" stroke-width=".9"/>
+    <path d="M154 99V1q0-5 6-8l53-28q5-3 11 0l119 62q5 2 5 8v95q0 4-5 6l-55 29q-5 3-11-1Z" fill="url(#polish)"/>
+    <path d="M154-1q3-3 8 0l114 59q6 3 11 0l56-29L218-36Z" fill="url(#dot)" opacity=".32" stroke="none"/>
+    <path d="m281 64 3 102 60-31q4-2 4-6V35q0-4-3-6l-60 31Z" fill="url(#steel)"/>
+    <path d="M287 67v91l55-29V37Z" fill="url(#press)" stroke="#90a2cd" opacity=".55" stroke-width=".9"/>
+    <path d="M159-3 280 60q2 1 6-1l56-29" stroke="#fff" stroke-width="2.7" fill="none"/>
+    <g transform="matrix(1 -.52 0 1 282 64)">
+      <path d="M15 12h35m-35 5h35m-35 5h35m-35 5h35m-35 5h35" stroke-linecap="round" stroke-width="2.2"/>
+      <rect x="14" y="74" width="37" height="13" rx="1" fill="#a6bcea" stroke-width=".8"/>
+      <path d="M19 78h25m-25 4h17" stroke-width="1.2"/>
+    </g>
+    <g transform="matrix(1 .52 0 1 154 -3)">
+      <rect width="128" height="104" rx="6" fill="url(#polish)"/>
+      <rect x="3" y="3" width="122" height="98" rx="4" fill="none" stroke="#aabce5" stroke-width=".8"/>
+      <rect x="10" y="10" width="108" height="72" rx="7" fill="url(#metal)"/>
+      <rect x="14" y="14" width="100" height="64" rx="6" fill="url(#phosphor)"/>
+      <g stroke="none">
+        <use href="#seedling" transform="translate(42 23) scale(3)" color="#86eef8"/>
+        <path d="m23 62 5 4-5 4" stroke="#b9f4ff" stroke-width="2.2" fill="none"/>
+        <path class="caret" d="M32 69h8" stroke="#b9f4ff" stroke-width="2.5"/>
+        <rect x="14" y="14" width="100" height="64" rx="6" fill="url(#scanline)"/>
+        <path d="M18 30V21q0-4 5-4h79Z" fill="white" opacity=".1"/>
+      </g>
+      <path d="M63 92h46" stroke-linecap="round" stroke-width="3.7"/>
+      <rect x="12" y="88" width="10" height="7" rx="1.5" fill="url(#enameled)" stroke-width=".9"/>
+      <circle cx="30" cy="92" r="2.2" fill="#64d7ff" stroke-width=".9"/>
+      <path d="M4 109h119" stroke="#f8fbff" stroke-width="2"/>
+    </g>
+    <path d="m129 121 122 63-37 20-122-64Z" fill="url(#metal)" transform="translate(0 6)"/>
+    <path d="m92 140 122 64 37-20v7l-37 20-122-64Z" fill="url(#edgeR)"/>
+    <g transform="matrix(1 .52 -1 .52 129 121)">
+      <rect width="122" height="37" rx="2" fill="url(#polish)"/>
+      <rect x="4" y="3" width="114" height="31" rx="1" fill="url(#keys)" stroke="none"/>
+      <rect x="35" y="27" width="48" height="7" rx="1.5" fill="url(#steel)" stroke-width="1"/>
+      <path d="M100 18h17v7H98Z" fill="url(#enameled)" stroke-width=".8"/>
+    </g>
+    <g transform="translate(269 191)">
+      <ellipse cx="4" cy="4" rx="22" ry="11" fill="url(#shadow)" stroke="none"/>
+      <path d="M-14-3Q1-15 11-13q12 4 4 15L1 10q-20 7-15-13Z" fill="url(#metal)"/>
+      <path d="m-12-5 16-9q8-3 13 3t-4 10L0 6q-19 4-12-11Z" fill="url(#polish)"/>
+      <path d="M0-12 13-4M6-8l8-5" fill="none" stroke-width="1.1"/>
+    </g>
+  </g>
+</svg>

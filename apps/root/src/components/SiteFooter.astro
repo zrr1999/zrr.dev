@@ -1,29 +1,38 @@
 ---
-import RssCopy from "@/components/RssCopy";
-import { copyrightText } from "@zrr-website/site-meta";
-
-export interface Props {
-  showHome?: boolean;
-}
-
-const { showHome = false } = Astro.props;
+import { ArrowUp, Mail, Rss } from "@lucide/astro";
+import { SITE_AUTHOR, copyrightText } from "@zrr-website/site-meta";
+import { BLOG_ORIGIN } from "@zrr-website/blog-posts";
+import Github from "@/assets/github.svg";
 ---
 
-<footer class="mono mt-8 flex flex-wrap items-baseline justify-between gap-3 px-1 pt-4 text-xs text-(--subtle)">
-  <span>{copyrightText()}</span>
-  <div class="flex flex-wrap items-center gap-x-2">
-    {showHome && (
-      <>
-        <a href="/" class="text-link min-h-0">
-          首页
-        </a>
-        <span aria-hidden="true">·</span>
-      </>
-    )}
-    <RssCopy client:load />
-    <span aria-hidden="true">·</span>
-    <a href="https://github.com/zrr1999" class="text-link min-h-0">
-      GitHub
+<footer>
+  <div class="tail">
+    <a href={Astro.url.pathname === "/" ? "/about" : "/"} class="portrait">
+      <img src="/avatar.png" width="192" height="192" alt="" />
+      <span>
+        <strong>{SITE_AUTHOR}</strong>@zrr1999
+      </span>
+    </a>
+    <p>一个人能搭起怎样的计算系统？我来试试</p>
+    <div class="elsewhere">
+      <a href="https://github.com/zrr1999">
+        <Github class="icon" />
+        GitHub
+      </a>
+      <a href="mailto:me@zrr.dev">
+        <Mail class="icon" aria-hidden="true" />
+        邮箱
+      </a>
+      <a href={BLOG_ORIGIN + "/rss.xml"} title="复制 RSS 链接" data-copy>
+        <Rss class="icon" aria-hidden="true" />
+        RSS
+      </a>
+    </div>
+  </div>
+  <div class="colophon">
+    <span>{copyrightText()}</span>
+    <a href="#top">
+      回到顶部 <ArrowUp class="icon" aria-hidden="true" />
     </a>
   </div>
 </footer>

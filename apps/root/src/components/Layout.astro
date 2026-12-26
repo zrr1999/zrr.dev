@@ -1,21 +1,21 @@
 ---
-import SiteToaster from "@/components/SiteToaster";
-import { SITE_AUTHOR, SITE_FONTS_HREF } from "@zrr-website/site-meta";
-import { serifFontHref } from "@/lib/serifFont";
+import CopyFeedback from "@/components/CopyFeedback.astro";
+import Header from "@/components/Header.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import Plate from "@/assets/plate.svg";
+import { SITE_AUTHOR } from "@zrr-website/site-meta";
 import "@/styles/global.css";
 
 export interface Props {
   title?: string;
   description?: string;
-  /** Glyphs rendered in the serif face on this page; loaded as a subset. */
-  serifText?: string;
 }
 
 const {
   title = `${SITE_AUTHOR}的个人主页`,
-  description = `${SITE_AUTHOR}的个人网站主页，包含博客、幻灯片等内容`,
-  serifText,
+  description = `${SITE_AUTHOR}的个人网站，收录项目与文章。`,
 } = Astro.props;
+const contentId = Astro.url.pathname === "/" ? "questions" : "content";
 const canonicalUrl = new URL(
   Astro.url.pathname,
   Astro.site ?? "https://zrr.dev"
@@ -30,16 +30,60 @@ const canonicalUrl = new URL(
     <meta name="description" content={description} />
     <meta name="author" content={SITE_AUTHOR} />
     <meta name="robots" content="index, follow" />
-    <meta
-      name="theme-color"
-      content="#f6f7fb"
-      media="(prefers-color-scheme: light)"
+    <meta name="theme-color" content="#fdfdfb" />
+    <link
+      rel="preload"
+      href="/fonts/noto-sans-sc-core.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
-    <meta
-      name="theme-color"
-      content="#0b1220"
-      media="(prefers-color-scheme: dark)"
-    />
+    <script is:inline>
+      (() => {
+        const key = "zrr-reading-night";
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        const color = document.querySelector('meta[name="theme-color"]');
+        const root = document.documentElement;
+
+        function apply(dark) {
+          root.toggleAttribute("data-night", dark);
+          color.content = dark ? "#0e1523" : "#fdfdfb";
+          document
+            .querySelector(".theme")
+            ?.setAttribute("aria-pressed", String(dark));
+        }
+
+        function restore() {
+          let dark = system.matches;
+          try {
+            const saved = localStorage.getItem(key);
+            if (saved !== null) dark = saved === "on";
+          } catch {}
+          apply(dark);
+        }
+
+        // Set the palette before paint, including when returning via back/forward.
+        restore();
+        system.addEventListener("change", restore);
+        window.addEventListener("pageshow", event => {
+          if (event.persisted) restore();
+        });
+        document.addEventListener("DOMContentLoaded", () => {
+          const toggle = document.querySelector(".theme");
+          toggle.setAttribute(
+            "aria-pressed",
+            String(root.hasAttribute("data-night"))
+          );
+          toggle.addEventListener("click", () => {
+            const dark = !root.hasAttribute("data-night");
+            apply(dark);
+            try {
+              localStorage.setItem(key, dark ? "on" : "off");
+            } catch {}
+          });
+        });
+      })();
+    </script>
     <meta name="color-scheme" content="light dark" />
     <meta name="generator" content={Astro.generator} />
     <meta property="og:title" content={title} />
@@ -53,14 +97,25 @@ const canonicalUrl = new URL(
     <meta name="twitter:description" content={description} />
     <title>{title}</title>
     <link rel="canonical" href={canonicalUrl.href} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href={SITE_FONTS_HREF} rel="stylesheet" />
-    {serifText && <link href={serifFontHref(serifText)} rel="stylesheet" />}
+    <link
+      rel="icon"
+      href="/favicon.ico"
+      sizes="32x32 48x48 64x64 128x128 256x256"
+    />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
   </head>
-  <body class="relative min-h-dvh text-(--fg) antialiased">
-    <slot />
-    <SiteToaster client:load />
+  <body>
+    <Plate class="source" />
+    <div class="page" id="top">
+      <a class="skip" href={`#${contentId}`}>
+        跳到正文
+      </a>
+      <Header />
+      <main id={contentId}>
+        <slot />
+      </main>
+      <SiteFooter />
+    </div>
+    <CopyFeedback />
   </body>
 </html>

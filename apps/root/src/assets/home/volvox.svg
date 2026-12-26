@@ -1,0 +1,49 @@
+<svg viewBox="0 0 480 288" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <g stroke-linejoin="round">
+    <use href="#glass" x="0" y="0"/>
+    <path class="lit" d="M22 144 232 254Q240 258 248 254L458 144" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="2.5" stroke="#1749ff"/>
+    <defs>
+      <path id="flow" d="m100 152 90-47 111 58 65-34m-65 34-77 40"/>
+      <g id="operation" stroke="#092275" stroke-width="1.6">
+        <path d="M-48 0 0-25 48 0 0 25Z" fill="#578bff"/>
+        <path d="M-48 0 0-25 48 0 0 25Z" fill="url(#engrave)" opacity=".38"/>
+        <path d="M0 25 48 0v41L0 66Z" fill="#0835c2"/>
+        <path d="M0 25 48 0v41L0 66Z" fill="url(#dot)" opacity=".6"/>
+        <path d="M-48 0 0 25v41l-48-25Z" fill="url(#enameled)"/>
+        <path d="M-45 3 0 27 45 3M0 27v36" fill="none" stroke="#9abfff" stroke-width="1.2"/>
+      </g>
+      <path id="arrow-tip" d="m-6-5 8 5-8 5" fill="none" stroke-width="2.8" stroke-linecap="round"/>
+    </defs>
+    <path d="M120 114 189 78 302 137 232 173Z" fill="#628cff" opacity=".19"/>
+    <path d="M120 114 189 78 302 137 232 173Z" fill="none" stroke="#5381ed" stroke-dasharray="4 4" stroke-width="1.5"/>
+    <use href="#flow" stroke="#4462ab" opacity=".23" stroke-width="6" fill="none" y="5"/>
+    <g stroke="#1545f0" class="trace">
+      <use href="#flow" stroke-width="3.2" fill="none"/>
+      <use href="#arrow-tip" transform="translate(145 129) rotate(-28)"/>
+      <use href="#arrow-tip" transform="translate(333 146) rotate(-28)"/>
+      <use href="#arrow-tip" transform="translate(267 181) rotate(152)"/>
+    </g>
+    <use href="#unit" transform="translate(99 142) scale(1.57)"/>
+    <use href="#unit" transform="translate(369 119) scale(1.58)"/>
+    <g font-size="23" font-weight="700" fill="#fff" text-anchor="middle">
+      <g transform="translate(190 65)">
+        <g class="multiply">
+          <use href="#operation"/>
+          <text transform="matrix(1 .52 0 1 -24 40)">×2</text>
+        </g>
+      </g>
+      <g transform="translate(238 90)">
+        <g class="add">
+          <use href="#operation"/>
+          <text transform="matrix(1 .52 0 1 -24 40)">+1</text>
+        </g>
+      </g>
+    </g>
+    <g class="branch">
+      <ellipse cx="301" cy="166" rx="12" ry="7.5" fill="#0638c9" stroke="#12285c" stroke-width="1.6"/>
+      <ellipse cx="301" cy="162" rx="12" ry="7.5" fill="#fff" stroke="#1646dd" stroke-width="1.8"/>
+      <ellipse cx="301" cy="162" rx="6.5" ry="4" fill="#1646dd"/>
+    </g>
+    <use href="#unit" transform="translate(220 194) scale(1.58)"/>
+  </g>
+</svg>

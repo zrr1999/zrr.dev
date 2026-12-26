@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -32 480 320" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="window" stroke="#15274b" stroke-width="1.65">
+      <rect width="120" height="97" rx="6" fill="url(#polish)"/>
+      <rect x="3" y="3" width="114" height="91" rx="3" stroke="#a2b7e6" stroke-width=".7" fill="none"/>
+      <path d="M0 18V6Q0 0 6 0h108q6 0 6 6v12Z" fill="url(#steel)"/>
+      <path d="M3 15V7q0-4 4-4h104" fill="none" stroke="white" stroke-width="1"/>
+      <g fill="#32548c" stroke="none">
+        <circle cx="10" cy="9" r="2.3"/>
+        <circle cx="18" cy="9" r="2.3"/>
+        <circle cx="26" cy="9" r="2.3"/>
+        <rect x="37" y="6" width="74" height="6" rx="3" fill="#eff6ff"/>
+      </g>
+    </g>
+    <g id="plug" stroke="#0d245e" stroke-width="1.45">
+      <ellipse rx="10" ry="5.8" fill="url(#metal)"/>
+      <ellipse rx="5" ry="2.85" fill="url(#enameled)"/>
+    </g>
+    <path id="wire" d="M150 141v5q0 4 6 7l75 39q9 5 18 0l75-39q6-3 6-7v-5"/>
+  </defs>
+  <use href="#glass"/>
+  <g stroke-linejoin="round">
+    <path d="m88 163 117-62 62 15-122 66ZM260 99l126 62 39-21-131-62Z" fill="url(#shadow)" opacity=".7"/>
+    <g fill="url(#metal)" stroke="#142650" stroke-width="1.5">
+      <path d="M90 164 83 160q-2-2-2-6V69q0-6 7-10L197 2q4-2 11 4L90 70Z"/>
+      <path d="M390 164 397 160q2-2 2-6V69q0-6-7-10L283 2q-4-2-11 4l118 64Z"/>
+    </g>
+    <g transform="matrix(1 -.52 0 1 90 68)">
+      <use href="#window"/>
+      <rect x="11" y="28" width="98" height="38" rx="2" fill="url(#enameled)" stroke="#102557" stroke-width="1.4"/>
+      <path d="m12 64 23-24 13 12 15-16 28 28Z" fill="#a9c6ff"/>
+      <path d="m34 65 28-18 12 7 11-6 23 17Z" fill="#f5faff"/>
+      <path d="m34 65 28-18 12 7 11-6 23 17Z" fill="url(#engrave)" opacity=".5"/>
+      <circle cx="90" cy="38" r="5" fill="#fff"/>
+      <path d="M14 75h63m-63 8h37" stroke="#3d578c" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="matrix(1 .52 0 1 270 5.6)">
+      <use href="#window"/>
+      <rect x="12" y="29" width="38" height="34" rx="3" fill="#cfe1ff" stroke="#476196" stroke-width="1"/>
+      <use href="#seedling" transform="translate(16 34) scale(2)" color="#1249eb"/>
+      <path d="M60 34h46" stroke="#123376" stroke-width="6" stroke-linecap="round"/>
+      <path d="M60 46h45m-45 9h31m-77 18h86m-86 9h54" stroke="#657fb3" stroke-linecap="round" stroke-width="4"/>
+    </g>
+    <g fill="none">
+      <use href="#wire" transform="translate(1 5)" stroke="#456bac" stroke-width="6" opacity=".32"/>
+      <use href="#wire" stroke="#0b276e" stroke-width="6"/>
+      <use href="#wire" stroke="#2364ff" stroke-width="3.3"/>
+      <use href="#wire" class="transfer" stroke="#d1f6ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 106"/>
+    </g>
+    <use href="#plug" x="150" y="141"/>
+    <use href="#plug" x="330" y="141"/>
+    <g transform="translate(240 190)">
+      <path d="M-33 0v6a33 19 0 0 0 66 0V0Z" fill="url(#metal)" stroke="#16326a" stroke-width="1.8"/>
+      <path d="M-33 0v6a33 19 0 0 0 66 0V0Z" fill="url(#shave)" opacity=".58"/>
+      <ellipse rx="33" ry="19" fill="url(#enameled)" stroke="#15265d" stroke-width="1.8"/>
+      <ellipse rx="30.5" ry="17" fill="none" stroke="#9dc6ff" stroke-width="1"/>
+      <g transform="scale(1 .68) rotate(-32)" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round">
+        <path d="M-4-7h-10a7 7 0 0 0 0 14h10M4-7h10a7 7 0 0 1 0 14H4M-8 0H8"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,51 +1,43 @@
 ---
-const pathname = Astro.url.pathname.replace(/\/+$/, "");
-const offsite = [
-  { name: "博客", href: "https://blog.zrr.dev" },
-  { name: "幻灯片", href: "https://slides.zrr.dev" },
-];
+import { Moon, Sun } from "@lucide/astro";
+import { SITE_AUTHOR } from "@zrr-website/site-meta";
+
+const path = Astro.url.pathname.replace(/\/+$/, "");
+const Brand = path ? "div" : "h1";
 const pages = [
-  { name: "关于", href: "/about" },
   { name: "友链", href: "/friends" },
+  { name: "关于", href: "/about" },
 ];
 ---
 
-<header class="fixed inset-x-0 top-0 z-10 border-b border-(--card-border) bg-(--bg)/85 backdrop-blur">
-  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 md:h-16 md:px-8">
-    <a href="/" class="mono text-sm font-semibold tracking-tight text-(--fg)">
-      zrr<span class="text-(--subtle)">.dev</span>
+<header>
+  <Brand class="identity">
+    <a href="/" class="brand">
+      <img
+        src="/avatar.png"
+        width="192"
+        height="192"
+        alt=""
+        id="site-mark"
+        loading="eager"
+      />
+      <span>{SITE_AUTHOR}</span>
     </a>
-    <nav
-      class="mono flex items-center text-xs text-(--muted)"
-      aria-label="站点导航"
-    >
-      <div class="flex items-center gap-4 md:gap-5">
-        {offsite.map(item => (
-          <a
-            class="nav-link inline-flex items-baseline gap-0.5"
-            href={item.href}
-            aria-label={`${item.name}，站外`}
-          >
-            {item.name}
-            <span aria-hidden="true">↗</span>
-          </a>
-        ))}
-      </div>
-      <span
-        class="mx-4 h-3 w-px shrink-0 bg-(--card-border) md:mx-5"
-        aria-hidden="true"
-      ></span>
-      <div class="flex items-center gap-4 md:gap-5">
-        {pages.map(item => (
-          <a
-            class:list={["nav-link", { "text-(--fg)": pathname === item.href }]}
-            href={item.href}
-            aria-current={pathname === item.href ? "page" : undefined}
-          >
-            {item.name}
-          </a>
-        ))}
-      </div>
-    </nav>
-  </div>
+  </Brand>
+  <nav aria-label="站点导航">
+    {pages.map(({ href, name }) => (
+      <a href={href} aria-current={path === href ? "page" : undefined}>
+        {name}
+      </a>
+    ))}
+  </nav>
+  <button
+    type="button"
+    class="theme"
+    aria-label="深色模式"
+    aria-pressed="false"
+  >
+    <Moon class="icon moon" aria-hidden="true" />
+    <Sun class="icon sun" aria-hidden="true" />
+  </button>
 </header>

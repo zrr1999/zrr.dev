@@ -1,0 +1,134 @@
+---
+import { ArrowUpRight, BookOpen, Plus } from "@lucide/astro";
+import { projects } from "@/projects";
+import Parts from "@/assets/home/parts.svg";
+import Spore from "@/assets/home/spore.svg";
+import Manifold from "@/assets/home/manifold.svg";
+import Volvox from "@/assets/home/volvox.svg";
+import "@/styles/projects.css";
+
+const diagrams = { spore: Spore, manifold: Manifold, volvox: Volvox };
+---
+
+<Parts class="source" />
+<div class="projects" id="projects">
+  {projects.map((project, index) => {
+    const { id, name, question, summary, intro, detail, reading } = project;
+    const [first, lead, keyword, end] = question;
+    const Diagram = diagrams[id];
+    const buttonId = `question-${id}`;
+    const expanded = index === 0;
+    return (
+      <section
+        class:list={["project", { chosen: expanded }]}
+        id={id}
+        aria-labelledby={buttonId}
+      >
+        <div class="words">
+          <h2>
+            <button
+              id={buttonId}
+              type="button"
+              class="question"
+              aria-expanded={expanded}
+              aria-controls={`detail-${id}`}
+              aria-labelledby={`title-${id}`}
+            >
+              <span class="prompt" id={`title-${id}`}>
+                <span class="first">{first}</span>
+                <span>
+                  {lead}
+                  <span class="key">{keyword}</span>
+                  {end}
+                </span>
+              </span>
+              <Plus aria-hidden="true" class="icon plus" />
+            </button>
+          </h2>
+          <div class="desc">
+            <p class="subject">
+              {"href" in project ? (
+                <a href={project.href} class="name">
+                  {name}
+                  <ArrowUpRight class="icon diagonal" aria-hidden="true" />
+                </a>
+              ) : (
+                <strong class="name">{name}</strong>
+              )}
+              <span class="caption">{summary}</span>
+              <span class="intro">{intro}</span>
+            </p>
+            <p id={`detail-${id}`} class="detail">
+              {detail.map(phrase => (
+                <span>{phrase}</span>
+              ))}
+            </p>
+          </div>
+          <a class="read" href={reading.href}>
+            <BookOpen class="icon book" aria-hidden="true" />
+            <span class="kind">{reading.kind}</span>
+            <span class="paper">{reading.title}</span>
+            <ArrowUpRight class="icon diagonal" aria-hidden="true" />
+          </a>
+        </div>
+        <div class="plinth">
+          <label for={buttonId} class="figure" aria-hidden="true">
+            <Diagram class="scene" />
+          </label>
+        </div>
+      </section>
+    );
+  })}
+</div>
+
+<script>
+  const group = document.querySelector<HTMLElement>(".projects")!;
+  const rows = Array.from(group.querySelectorAll<HTMLElement>(".project"));
+  const buttons = rows.map(row =>
+    row.querySelector<HTMLButtonElement>(".question")!
+  );
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function choose(index: number, reveal = true) {
+    const selected = rows[index];
+    if (selected?.classList.contains("chosen")) return;
+    group.classList.add("is-switching");
+    rows.forEach((row, i) => {
+      row.classList.toggle("chosen", i === index);
+      buttons[i].setAttribute("aria-expanded", String(i === index));
+    });
+
+    if (!reveal || !selected) return;
+    selected.scrollIntoView({
+      block: matchMedia("(max-width: 680px)").matches ? "start" : "nearest",
+      behavior: reduced.matches ? "instant" : "smooth",
+    });
+  }
+
+  buttons.forEach((button, index) => {
+    button.addEventListener("click", () =>
+      choose(button.getAttribute("aria-expanded") === "true" ? -1 : index)
+    );
+    button.addEventListener("keydown", event => {
+      const count = buttons.length;
+      const targets: Record<string, number> = {
+        ArrowUp: (index + count - 1) % count,
+        ArrowDown: (index + 1) % count,
+        Home: 0,
+        End: count - 1,
+      };
+      const next = targets[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      buttons[next].focus({ preventScroll: true });
+      choose(next);
+    });
+  });
+
+  function followAnchor() {
+    const index = rows.findIndex(row => location.hash === "#" + row.id);
+    if (index >= 0) choose(index, false);
+  }
+  followAnchor();
+  window.addEventListener("hashchange", followAnchor);
+</script>
