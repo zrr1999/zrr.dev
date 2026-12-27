@@ -137,11 +137,14 @@ nav {
   gap: clamp(22px, 2.75vw, 44px);
   font-weight: 515;
 }
-#site-mark {
-  width: 1.82em;
-  height: 1.82em;
-  object-fit: contain;
+.brand picture {
   flex: none;
+}
+#site-mark {
+  display: block;
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
 }
 nav a {
   display: inline-flex;
@@ -295,6 +298,10 @@ footer a {
   }
 }
 @media (max-width: 750px) {
+  #site-mark {
+    width: 32px;
+    height: 32px;
+  }
   .tail {
     flex-wrap: wrap;
     row-gap: 10px;
