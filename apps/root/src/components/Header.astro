@@ -13,14 +13,21 @@ const pages = [
 <header>
   <Brand class="identity">
     <a href="/" class="brand">
-      <img
-        src="/avatar.png"
-        width="192"
-        height="192"
-        alt=""
-        id="site-mark"
-        loading="eager"
-      />
+      <picture>
+        <source
+          media="(max-width: 750px)"
+          srcset="/avatar-32.png, /avatar-64.png 2x"
+        />
+        <img
+          src="/avatar.png"
+          srcset="/avatar-48.png, /avatar.png 2x"
+          width="48"
+          height="48"
+          alt=""
+          id="site-mark"
+          loading="eager"
+        />
+      </picture>
       <span>{SITE_AUTHOR}</span>
     </a>
   </Brand>
