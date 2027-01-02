@@ -4,20 +4,30 @@
 
 ## 结构
 
-| 路径                   | 说明                                                                    |
-| :--------------------- | :---------------------------------------------------------------------- |
-| `apps/root/`           | 主页 `zrr.dev`（`sixbones.dev` → 308）                                  |
-| `apps/blog/`           | 博客 `blog.zrr.dev`；`public/images` → `hosting/images/`                |
-| `apps/slides/`         | 幻灯片 `slides.zrr.dev`；源在 `hosting/slides/<slug>/`                  |
-| `packages/site-meta/`  | 站点身份：作者、版权文案、共用字体 URL                                  |
-| `packages/site-theme/` | blog/slides 共用主题 CSS；`brand.css` 供 root 对齐品牌色                |
-| `hosting/`             | 静态资源子模块（[zrr1999/hosting](https://github.com/zrr1999/hosting)） |
+| 路径                        | 说明                                                                                              |
+| :-------------------------- | :------------------------------------------------------------------------------------------------ |
+| `apps/root/`                | 主页 `zrr.dev`（`sixbones.dev` → 308）                                                            |
+| `apps/blog/`                | 博客 `blog.zrr.dev`；`public/images` → `hosting/images/`                                          |
+| `apps/slides/`              | 幻灯片 `slides.zrr.dev`；源在 `hosting/slides/<slug>/`                                            |
+| `packages/site-meta/`       | 站点身份：作者、版权文案、共用字体 URL                                                            |
+| `packages/site-theme/`      | blog/slides 共用主题 CSS；`brand.css` 供 root 对齐品牌色                                          |
+| `packages/project-catalog/` | 项目登记：Lab、文档入口、官网地址与 `zrr.dev` 跳转。规范见 [docs/platform.md](./docs/platform.md) |
+| `hosting/`                  | 静态资源子模块（[zrr1999/hosting](https://github.com/zrr1999/hosting)）                           |
 
 ## 网站展示
 
 - 网站统一使用“六个骨头”作为展示名，通过 `packages/site-meta` 的 `SITE_AUTHOR` 复用；中文介绍不使用简历姓名；页脚版权署名使用 `Zhan Rongrui`，通过共享的 `copyrightText()` 生成。
 - 首页以三个项目问题和配套插图为主。页头和友链沿用「像素新芽」头像 `/avatar.png`，页脚署名只用文字。带有 Spore `~=` 的小屋图标仅用于浏览器标签，更新 `/favicon.svg` 时同步导出 `favicon.ico` 和 `favicon.png`。顶部导航只列友链与关于，近期文章从博客源文件读取。工作与教育背景放在关于页。
 - 首页、友链、关于共用 `Layout`、`Header`、`SiteFooter` 和 `global.css`，包括主题偏好、本地字体与导航。内页沿用首页的蓝色笔划、等轴测插图与分隔线。友链列表和互换说明放在友链页。
+
+## 平台边界
+
+Lab、中央文档和产品官网的职责见 [docs/platform.md](./docs/platform.md)。
+
+- 小项目介绍和 `docs.zrr.dev/<id>/` 由本仓库发布。文档原稿在各项目仓库。
+- 产品官网在项目侧仓库构建和发布。`<project>.zrr.dev` 与专有域名上的 `/docs` 跳到 `docs.zrr.dev/<id>/`。
+- 获得专有域名时改入口和跳转。官网源码不因为购买域名再搬一次；官网可以留在代码仓库，也可以放在所属组织下的单独网站仓库。
+- 公开项目写入 `packages/project-catalog/projects/<id>.toml`。`apps/lab` 与 `apps/docs` 还没有创建。首页项目列表仍在 `apps/root`，接到 Lab 之前，改名单时两处一起改。
 
 ## 工具链
 
