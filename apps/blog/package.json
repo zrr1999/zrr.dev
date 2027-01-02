@@ -45,7 +45,7 @@
   "devDependencies": {
     "@astrojs/sitemap": "^3.7.3",
     "@fontpkg/source-han-sans-sc": "2.5.3",
-    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/ibm-plex-mono": "6.0.2",
     "@tailwindcss/typography": "catalog:",
     "@types/lodash.kebabcase": "^4.1.9",
     "@types/subset-font": "2.3.0",
