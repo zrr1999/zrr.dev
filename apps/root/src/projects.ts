@@ -1,13 +1,31 @@
 import { BLOG_ORIGIN, postPath } from "@zrr-website/blog-posts";
 
-export const projects = [
+export interface ProjectReading {
+  readonly kind: string;
+  readonly title: string;
+  readonly href: string;
+}
+
+export interface ProjectEntry {
+  readonly id: "spore" | "manifold" | "volvox";
+  readonly name: string;
+  readonly href?: string;
+  readonly question: readonly [string, string, string, string];
+  readonly summary: string;
+  readonly intro: string;
+  readonly detail: readonly string[];
+  readonly reading?: ProjectReading;
+}
+
+export const projects: readonly ProjectEntry[] = [
   {
     id: "spore",
     name: "Spore",
     href: "https://spore-lang.dev/zh/",
     question: ["重写函数时，", "什么必须", "不变", "？"],
-    summary: "把程序、规格和证明写在一起的依赖类型语言。",
-    intro: "用依赖类型把程序、规格和证明写在一起。",
+    summary: "把程序、规格和证明写在同一套语法里的依值类型语言。",
+    intro:
+      "用依值类型把程序、规格和证明写在同一份文件里，留出类型洞交给协作者或 Agent 填实现。",
     detail: [
       "「孢」的三个字节分两次读，",
       "解码器的状态应和一次读完相同。",
@@ -25,14 +43,13 @@ export const projects = [
     id: "manifold",
     name: "Manifold",
     question: ["多台机器，", "怎样", "统一管理", "？"],
-    summary: "统一管理机器、访问权限和共享资源。",
-    intro: "把机器、访问权限和共享资源放进同一份清单。",
-    detail: ["给构建机取名 build。", "即使 IP 变了，", "也能按名字找到它。"],
-    reading: {
-      kind: "相关实践",
-      title: "用 Incus 搭建个人主机",
-      href: BLOG_ORIGIN + postPath("all-in-one", undefined),
-    },
+    summary: "统一管理机器节点、空闲算力池与跨机智能体会话。",
+    intro: "把分散的机器、实时算力与受控智能体收进同一个控制面。",
+    detail: [
+      "给构建机取名 build。",
+      "即使换网变了 IP，",
+      "也能按名字派发任务、随时在终端接管。",
+    ],
   },
   {
     id: "volvox",
@@ -51,4 +68,4 @@ export const projects = [
       href: BLOG_ORIGIN + postPath("volvox-cell-fusion", undefined),
     },
   },
-] as const;
+];

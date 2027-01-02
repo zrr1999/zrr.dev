@@ -8,18 +8,19 @@ describe("homepage projects", () => {
     expect(new Set(anchors).size).toBe(anchors.length);
   });
 
-  test("Spore points to the chunking proof and the other readings are published posts", async () => {
+  test("Spore points to the chunking proof and configured readings are published posts", async () => {
     const posts = await loadRecentPosts({ limit: Infinity });
     const published = new Set(posts.map(post => post.href));
     for (const { id, reading } of projects) {
       if (id === "spore") {
-        const url = new URL(reading.href);
+        expect(reading).toBeDefined();
+        const url = new URL(reading!.href);
         expect(url.origin).toBe("https://github.com");
         expect(url.pathname).toBe(
           "/spore-lang/spore/blob/main/README.zh-CN.md"
         );
         expect(decodeURIComponent(url.hash)).toBe("#一个孢字分两次读");
-      } else {
+      } else if (reading) {
         expect(published).toContain(reading.href);
       }
     }
