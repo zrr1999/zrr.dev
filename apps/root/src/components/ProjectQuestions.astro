@@ -47,7 +47,7 @@ const diagrams = { spore: Spore, manifold: Manifold, volvox: Volvox };
           </h2>
           <div class="desc">
             <p class="subject">
-              {"href" in project ? (
+              {project.href ? (
                 <a href={project.href} class="name">
                   {name}
                   <ArrowUpRight class="icon diagonal" aria-hidden="true" />
@@ -64,12 +64,14 @@ const diagrams = { spore: Spore, manifold: Manifold, volvox: Volvox };
               ))}
             </p>
           </div>
-          <a class="read" href={reading.href}>
-            <BookOpen class="icon book" aria-hidden="true" />
-            <span class="kind">{reading.kind}</span>
-            <span class="paper">{reading.title}</span>
-            <ArrowUpRight class="icon diagonal" aria-hidden="true" />
-          </a>
+          {reading && (
+            <a class="read" href={reading.href}>
+              <BookOpen class="icon book" aria-hidden="true" />
+              <span class="kind">{reading.kind}</span>
+              <span class="paper">{reading.title}</span>
+              <ArrowUpRight class="icon diagonal" aria-hidden="true" />
+            </a>
+          )}
         </div>
         <div class="plinth">
           <label for={buttonId} class="figure" aria-hidden="true">

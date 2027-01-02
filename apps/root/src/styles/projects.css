@@ -454,6 +454,13 @@
   .project:not(.chosen) .caption {
     display: none;
   }
+  .project:not(.chosen):not(:has(.read)) .caption {
+    display: block;
+    margin-top: 4px;
+    color: var(--soft);
+    font-size: clamp(13.5px, 3.8cqw, 15.5px);
+    line-height: 1.5;
+  }
   .project:not(.chosen) .read {
     grid-column: 1;
     grid-row: 3;
